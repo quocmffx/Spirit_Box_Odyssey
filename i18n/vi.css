@@ -55,3 +55,5 @@ body #lxLocalPanel .lx-status { word-break: normal; overflow-wrap: anywhere; }
   .map-grid { gap: 2px; }
   .map-tile { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 9px; letter-spacing: -.2px; }
 }
+/* Bảng Mở khóa gộp nhiều mục có thể dài hơn màn hình */
+#guideBody { max-height: 58vh; overflow-y: auto; padding-right: 10px; }

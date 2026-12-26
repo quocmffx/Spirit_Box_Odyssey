@@ -43,6 +43,20 @@ export const CODE = {
     ["    return s.replace(/\\.00$/, '').replace(/(\\.\\d)0$/, '$1');", "    return s.replace(/\\.00$/, '').replace(/(\\.\\d)0$/, '$1').replace('.', ',');"],
     ["    return n < 100 ? String(Math.round(n * 10) / 10) : fmt(n);", "    return n < 100 ? String(Math.round(n * 10) / 10).replace('.', ',') : fmt(n);"],
     ["const daoAffText = (a) => String(Math.round(a * 100) / 100);", "const daoAffText = (a) => String(Math.round(a * 100) / 100).replace('.', ',');"],
+    // Lên cảnh giới mở nhiều lối chơi một lúc: gộp các bảng "Mở khóa" đang chờ thành một
+    ["    guideQueue.push(entry);\n    guidePump();", "    guideQueue.push(entry);\n    if (entry.kicker.startsWith('🔔')) setTimeout(guidePump, 0); else guidePump();"],
+    ["    const g = guideQueue.shift();\n", `    let g = guideQueue.shift();
+    const gop = g.kicker.startsWith('🔔') ? [g].concat(guideQueue.filter((x) => x.kicker.startsWith('🔔'))) : [];
+    if (gop.length > 1) {
+      for (const x of gop.slice(1)) guideQueue.splice(guideQueue.indexOf(x), 1);
+      g = { kicker: '🔔 Mở khóa', title: gop.length + ' lối chơi mới', body: gop.map((x) => '<p><b>' + esc(x.title) + '</b></p>' + x.body).join('') };
+    }
+`],
+    // Trận Yêu Vương thế giới và tiên minh dùng máu giả 1e15 chỉ để tính sát thương: hiện sát thương đã gây thay cho máu
+    ["    $('battleEnemyHpText').textContent = fmt(Math.max(0, ehp)) + ' / ' + fmt(maxE);",
+     "    $('battleEnemyHpText').textContent = maxE === 1e15 ? 'Đã gây ' + fmt(maxE - Math.max(0, ehp)) + ' sát thương' : fmt(Math.max(0, ehp)) + ' / ' + fmt(maxE);"],
+    ["      return '<p class=\"result-title\">战斗失败</p>' + base +",
+     "      if (b.result.enemyHp === 1e15) return '<p class=\"result-title\">Xong một lượt đánh</p>' + base + '<p>Sát thương đã trừ vào thanh máu chung.</p>';\n      return '<p class=\"result-title\">战斗失败</p>' + base +"],
     // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
     ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
      "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
