@@ -24,3 +24,9 @@ a.auth-submit { display: block; text-align: center; text-decoration: none; }
   .combat-tab { padding: 7px 4px; letter-spacing: 0; }
   .btn { padding-left: 12px; padding-right: 12px; letter-spacing: 0; }
 }
+/* Nút Bản lưu của bản một người: màn hẹp thì nhấc lên trên thanh tab, không che tab Trang bị */
+@media (max-width: 740px) {
+  body #lxLocalBtn { bottom: 70px; }
+  body #lxLocalPanel { bottom: 106px; max-height: calc(100vh - 116px); overflow-y: auto; }
+  body:has(#lxLocalBtn) main { padding-bottom: 116px; }
+}

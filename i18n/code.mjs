@@ -39,6 +39,9 @@ export const CODE = {
     ["=> SHORT_NAME[a.k] + (a.v * 100).toFixed(1) + '%'", "=> SHORT_NAME[a.k] + ' ' + (a.v * 100).toFixed(1) + '%'"],
     ["const text = (name || '') + (icon || '');", "const text = (name || '') + ' ' + (icon || '');"],
     ["(replay ? '再战第 ' : '挑战第 ') + level + ' ' + unit", "(replay ? 'Đánh lại ' : 'Khiêu chiến ') + unit + ' ' + level"],
+    // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
+    ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
+     "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
   ],
   'server/battle.js': NAMES,
   // Tên Việt dài hơn tên Trung, nới trần độ dài
@@ -82,8 +85,44 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
     }
 `],
     ["      localStorage.removeItem('lx_local_db_v1');\n", "      globalThis.__lxDaXoa = true;\n      localStorage.removeItem('lx_local_db_v1');\n"],
+    // Nhập bản lưu: ghi ngay rồi khóa ghi, không thì lần lưu lúc tải lại đè tiến độ cũ lên bản vừa nhập
+    ["import { b64encode, b64decode, flushNow } from './persist.js';", "import { b64encode, b64decode, flushNow, flushSync } from './persist.js';"],
+    ["      await flushNow(db);\n      location.reload();", "      if (!flushSync(db)) await flushNow(db);\n      globalThis.__lxDaXoa = true;\n      location.reload();"],
   ],
-  'local/src/persist.js': [["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    localStorage.setItem(KEY, text);"]],
+  'local/src/persist.js': [
+    // Nén gzip là bất đồng bộ, trang đóng trước khi nén xong thì mất. flushSync ghi thẳng bản chưa nén;
+    // lần ghi nén nào bắt đầu trước đó phải bỏ, kẻo đè dữ liệu cũ lên. Lần lưu thường sau đó tự nén lại.
+    ["export async function flushNow(dbSync) {", `let lanGhiNgay = 0;
+
+export function flushSync(dbSync) {
+  if (globalThis.__lxDaXoa) return false;
+  if (flushTimer) { clearTimeout(flushTimer); flushTimer = 0; }
+  try {
+    localStorage.setItem(KEY, 'raw1:' + b64encode(dbSync.exportBytes()));
+    lanGhiNgay++;
+    return true;
+  } catch (e) {
+    console.error('[local-persist] flushSync failed', e);
+    return false;
+  }
+}
+
+export async function flushNow(dbSync) {
+  const lan = lanGhiNgay;`],
+    ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);"],
+  ],
+  'local/src/boot.js': [
+    // Đặt lại dữ liệu: game tải lại trang ngay sau khi có trả lời, nên phải ghi xong trước khi trả lời
+    ["    persist.scheduleSave(server.db); //", "    if (/^\\/api\\/reset/.test(url) && out.status === 200) persist.flushSync(server.db);\n    persist.scheduleSave(server.db); //"],
+    ["  installShims({ ready, handle });\n", `  installShims({ ready, handle });
+  // game.js gọi lúc ẩn hoặc đóng trang. server.handle chạy xong phần ghi vào kho trước lần await đầu tiên.
+  g.__lxLuuNgay = (text) => {
+    if (g.__lxDaXoa) return true;
+    server.handle('POST', '/api/save/beacon', text).catch(() => {});
+    return persist.flushSync(server.db);
+  };
+`],
+  ],
 };
 
 export function applyCode(src, file) {
