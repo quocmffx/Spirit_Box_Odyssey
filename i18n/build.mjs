@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Dict, translateHtml, translateJs, HAN } from './lib.mjs';
-import { applyCode, CODE, CSS } from './code.mjs';
+import { applyCode, CODE, CSS, MOT_NGUOI } from './code.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist'), SRV = path.join(DIST, 'vi-server'), OUT = path.join(DIST, 'vi');
@@ -45,6 +45,15 @@ cpSync(path.join(SRV, 'local/login.html'), path.join(OUT, 'login.html'));
 const html = read(path.join(SRV, 'local/index.html'));
 if (!html.includes('<base href="../">')) throw new Error('local/index.html thiếu <base>, xem lại scripts/build-local.mjs');
 writeFileSync(path.join(OUT, 'index.html'), html.replace(/<base href="\.\.\/">\n\s*/, ''));
+for (const [f, muc] of Object.entries(MOT_NGUOI)) {
+  let s = read(path.join(OUT, f));
+  for (const [a, b] of muc) {
+    const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(new RegExp(a.source, 'g')) || []).length;
+    if (n !== 1) throw new Error(`MOT_NGUOI: ${f} có ${n} chỗ khớp ${a}`);
+    s = s.replace(a, () => b);
+  }
+  writeFileSync(path.join(OUT, f), s);
+}
 
 // Cố ý để tiếng Trung: danh sách từ cấm, tên dành riêng, câu SQL, công cụ dòng lệnh, nhật ký máy chủ
 const giu = (m) => /^server\/(moderation|codes)\.js/.test(m.where) || /^server\/auth\.js:2\d$/.test(m.where) ||

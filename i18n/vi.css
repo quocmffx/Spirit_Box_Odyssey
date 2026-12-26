@@ -30,3 +30,17 @@ a.auth-submit { display: block; text-align: center; text-decoration: none; }
   body #lxLocalPanel { bottom: 106px; max-height: calc(100vh - 116px); overflow-y: auto; }
   body:has(#lxLocalBtn) main { padding-bottom: 116px; }
 }
+/* Mục giới thiệu tính năng: điều kiện mở khóa xuống dòng dưới ở mọi khổ, vì khung chính chỉ rộng 560px */
+.guide-row { flex-wrap: wrap; }
+.guide-row .g-main { flex: 1 1 calc(100% - 48px); }
+.guide-row .g-cond { margin-left: 32px; white-space: normal; }
+/* Màn hẹp: nút chữ Việt dài, cho xuống dòng dưới để phần tên và mô tả khỏi bị bóp thành cột */
+@media (max-width: 560px) {
+  #elixirList .cave-main { flex: 1 1 calc(100% - 52px); }
+  #elixirList .cave-row > .mini { flex: 1 1 auto; max-width: none; margin-left: 0; }
+  .bag-item { grid-template-columns: minmax(0, 1fr); }
+  .bi-actions { justify-content: flex-end; }
+}
+.bi-name, .bi-meta, .bi-affix { white-space: normal; overflow-wrap: break-word; }
+/* .lx-row đặt display:flex nên thuộc tính hidden mất tác dụng, nút nhập hiện ra khi chưa chọn tệp */
+#lxLocalPanel .lx-row[hidden] { display: none; }

@@ -125,6 +125,22 @@ export async function flushNow(dbSync) {
   ],
 };
 
+// Câu chỉ đúng với bản nhiều người (tiến độ nằm trên máy chủ): thay trong dist/vi sau khi dịch, dist/vi-server giữ nguyên
+export const MOT_NGUOI = {
+  'index.html': [
+    ['Tiến độ lưu trên máy chủ · đổi thiết bị, đăng nhập cùng tài khoản là tự khôi phục',
+     'Tiến độ lưu trong trình duyệt này · đổi máy thì bấm “Bản lưu” ở góc trái để xuất rồi nhập'],
+    ['Đặt lại sẽ xóa sạch tiến độ trên máy và trên máy chủ, không thể khôi phục.',
+     'Đặt lại sẽ xóa sạch tiến độ trong trình duyệt này, không thể khôi phục. Nên xuất tệp sao lưu trước.'],
+  ],
+  'game.js': [
+    ['Bản lưu trên máy chủ và sổ sách cũng bị xóa, thao tác này không thể hoàn tác.',
+     'Mọi thứ đã lưu trong trình duyệt này sẽ bị xóa, thao tác này không thể hoàn tác.'],
+    [/<p><b>[^<]*<\/b>: [^<]*(?:máy chủ|đám mây)[^<]*<\/p>/,
+     '<p><b>Giữ tiến độ</b>: tiến độ tự lưu trong trình duyệt này; xóa dữ liệu trình duyệt là mất, nên thỉnh thoảng bấm “Bản lưu” để xuất tệp sao lưu. Đóng game vẫn có thu nhập treo máy.</p>'],
+  ],
+};
+
 export function applyCode(src, file) {
   for (const [from, to] of CODE[file] || []) {
     const n = from instanceof RegExp ? (src.match(new RegExp(from.source, 'g')) || []).length : src.split(from).length - 1;
