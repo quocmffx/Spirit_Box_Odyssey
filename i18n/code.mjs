@@ -13,6 +13,8 @@ const NAMES = [
 export const CODE = {
   'game.js': [
     ...NAMES,
+    // 紫 còn là chữ trong danh hiệu (Tử), riêng màu lệnh truy nã phải là Tím
+    ["{ key: 'zi',  name: '紫',", "{ key: 'zi',  name: 'Tím',"],
     // Đơn vị số: 万/亿/兆 đếm theo 10^4, tiếng Việt đếm theo 10^3
     [`    if (n >= 1e12) return n / 1e12 + ' 万亿';
     if (n >= 1e8) return n / 1e8 + ' 亿';
