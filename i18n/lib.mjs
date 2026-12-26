@@ -141,12 +141,17 @@ function splice(src, from, to, edits) {
 
 // ---- HTML: chữ giữa thẻ và các thuộc tính hiện ra màn hình ----
 export const ATTRS = new Set(['title', 'placeholder', 'aria-label', 'alt', 'content', 'value', 'data-tip', 'data-title', 'label']);
+// Chữ Trung viết liền sát thẻ <b>, chữ Việt cần dấu cách ở chỗ giáp
+const ke = (n) => {
+  const anh = n.parentNode?.childNodes || [], i = anh.indexOf(n);
+  return { sauB: anh[i - 1]?.tagName === 'b', truocB: anh[i + 1]?.tagName === 'b' };
+};
 export function htmlUnits(src) {
   const out = [];
   const walk = (n, tag) => {
     if (n.nodeName === '#text') {
       const L = n.sourceCodeLocation;
-      if (L && !['script', 'style'].includes(tag)) out.push({ kind: 'text', s: L.startOffset, e: L.endOffset, raw: src.slice(L.startOffset, L.endOffset), tag });
+      if (L && !['script', 'style'].includes(tag)) out.push({ kind: 'text', s: L.startOffset, e: L.endOffset, raw: src.slice(L.startOffset, L.endOffset), tag, ...ke(n) });
     }
     for (const a of n.attrs || []) {
       const L = n.sourceCodeLocation?.attrs?.[a.name] ?? n.sourceCodeLocation?.startTag?.attrs?.[a.name];
@@ -167,8 +172,11 @@ export function translateHtml(src, dict, file) {
     const line = `${file}:${src.slice(0, u.s).split('\n').length}`;
     if (u.kind === 'text') {
       const t = u.raw.trim(); if (!t) continue;
-      const v = dict.get(t, ['html', u.tag], line);
-      if (v !== null) edits.push([u.s, u.e, u.raw.replace(t, () => v)]);
+      let v = dict.get(t, ['html', u.tag], line);
+      if (v === null) continue;
+      if (u.sauB && /^[\p{L}\p{N}(“]/u.test(v)) v = ' ' + v;
+      if (u.truocB && /[\p{L}\p{N}.,;:!?)”]$/u.test(v)) v += ' ';
+      edits.push([u.s, u.e, u.raw.replace(t, () => v)]);
     } else {
       const a = attrVal(u.raw); if (!a) continue;
       if (u.tag === 'html' && u.name === 'lang') { edits.push([u.s, u.e, 'lang="vi"']); continue; }

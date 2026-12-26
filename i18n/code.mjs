@@ -39,6 +39,10 @@ export const CODE = {
     ["=> SHORT_NAME[a.k] + (a.v * 100).toFixed(1) + '%'", "=> SHORT_NAME[a.k] + ' ' + (a.v * 100).toFixed(1) + '%'"],
     ["const text = (name || '') + (icon || '');", "const text = (name || '') + ' ' + (icon || '');"],
     ["(replay ? '再战第 ' : '挑战第 ') + level + ' ' + unit", "(replay ? 'Đánh lại ' : 'Khiêu chiến ') + unit + ' ' + level"],
+    // Số lẻ dùng dấu phẩy; các chỗ toFixed đổi chung trong soLe() bên dưới
+    ["    return s.replace(/\\.00$/, '').replace(/(\\.\\d)0$/, '$1');", "    return s.replace(/\\.00$/, '').replace(/(\\.\\d)0$/, '$1').replace('.', ',');"],
+    ["    return n < 100 ? String(Math.round(n * 10) / 10) : fmt(n);", "    return n < 100 ? String(Math.round(n * 10) / 10).replace('.', ',') : fmt(n);"],
+    ["const daoAffText = (a) => String(Math.round(a * 100) / 100);", "const daoAffText = (a) => String(Math.round(a * 100) / 100).replace('.', ',');"],
     // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
     ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
      "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
@@ -112,6 +116,8 @@ export async function flushNow(dbSync) {
     ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);"],
   ],
   'local/src/boot.js': [
+    // Vừa nhập bản lưu hoặc vừa xóa: trang sắp tải lại, bỏ lần lưu cuối của tiến độ cũ kẻo sổ báo "thụt lùi"
+    ["  const handle = async (method, url, rawBody) => {\n", "  const handle = async (method, url, rawBody) => {\n    if (g.__lxDaXoa) return new Promise(() => {});\n"],
     // Đặt lại dữ liệu: game tải lại trang ngay sau khi có trả lời, nên phải ghi xong trước khi trả lời
     ["    persist.scheduleSave(server.db); //", "    if (/^\\/api\\/reset/.test(url) && out.status === 200) persist.flushSync(server.db);\n    persist.scheduleSave(server.db); //"],
     ["  installShims({ ready, handle });\n", `  installShims({ ready, handle });
@@ -141,12 +147,18 @@ export const MOT_NGUOI = {
   ],
 };
 
+// Số lẻ hiện ra màn hình: dấu chấm thành dấu phẩy. Bỏ qua số đưa vào CSS, data-* và chỗ đã qua trim().
+const soLe = (src) => src.split('\n').map((d) => /setProperty|style\.transform|data-[wh]="|trim\(/.test(d) ? d
+  : d.replace(/\.toFixed\([12]\)(\.replace\(\/\\\.0\$\/, ''\))?/g, (m) => m + ".replace('.', ',')")
+    .replace(/\(?Math\.round\((?:MODE|WILD)_SET_RATE \* 1000\) \/ 10\)?/g, (m) => `String(${m.startsWith('(') ? m : m.replace(/\)$/, '')}).replace('.', ',')`)).join('\n');
+
 export function applyCode(src, file) {
   for (const [from, to] of CODE[file] || []) {
     const n = from instanceof RegExp ? (src.match(new RegExp(from.source, 'g')) || []).length : src.split(from).length - 1;
     if (n !== 1) throw new Error(`${file}: đoạn cần vá có ${n} lần, phải đúng 1. Thượng nguồn đã sửa chỗ này, xem lại i18n/code.mjs:\n${from}`);
     src = src.replace(from, () => to);
   }
+  if (file === 'game.js') src = soLe(src);
   return src;
 }
 
