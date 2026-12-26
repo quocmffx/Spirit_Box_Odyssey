@@ -1,0 +1,5 @@
+[
+ ["me.json.displayName === '无名道友'", "me.json.displayName === 'Đạo Hữu Vô Danh'"],
+ ["/洗髓|灵石|不足|券|没有词条/", "/tẩy|linh thạch|không đủ|thuộc tính/i"],
+ ["/屏蔽词/.test", "/từ cấm/.test"]
+]

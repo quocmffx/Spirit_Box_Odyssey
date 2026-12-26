@@ -1,0 +1,9 @@
+{
+  "name": "linhhap-i18n",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "parse5": "^8.0.0"
+  }
+}

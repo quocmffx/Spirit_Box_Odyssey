@@ -1,0 +1,26 @@
+a.auth-submit { display: block; text-align: center; text-decoration: none; }
+/* ---------- Bản Việt: chữ Việt dài gấp đôi chữ Trung, cho phép xuống dòng thay vì cắt hoặc tràn ---------- */
+.top-tabs { width: min(560px, calc(100% - 16px)); }
+.pet-name, .cave-name, .set-skill, .slot-item-name, .enemy-title h3, .shichen-badge, .title-badge,
+.xingtu-node i, .guide-row .g-cond, .rank-row .nm, .guild-row .nm, .arena-card b, .ss-info b, .stats dt, .stats dd,
+.power-line .power-num, .power-bonus, .power-gear, .forge-dust, .fighter-name {
+  white-space: normal; overflow-wrap: break-word; text-overflow: clip;
+}
+.xingtu-node i { text-align: right; }
+.shichen-badge { text-align: center; }
+.float-text { width: max-content; max-width: min(86vw, 520px); white-space: normal; text-align: center; line-height: 1.25; }
+.mini { flex-shrink: 1; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+.cave-row > .mini, .achv-row > .mini, .pet-row > .mini, .guide-row > .mini { max-width: 46%; }
+.signin-row, .slot-actions, .gather-actions, .realm-hero-pills, .panel-meta { flex-wrap: wrap; }
+.signin-actions { flex-wrap: wrap; flex: 0 1 auto; justify-content: flex-end; }
+.enemy-icon, .cave-icon, .pet-icon { font-size: 11px; line-height: 1.1; letter-spacing: 0; text-align: center; }
+.daoji-pick-icon, .daoji-el { font-size: 14px; letter-spacing: 0; }
+.map-tile { font-size: 11px; letter-spacing: 0; overflow: hidden; }
+@media (max-width: 640px) {
+  .top-tabs { gap: 0; padding: 4px 2px; }
+  .top-tab, .top-tab.active { flex: 1 1 0; min-width: 0; padding: 3px 1px; font-size: 10px; line-height: 1.15; letter-spacing: 0; white-space: normal; text-align: center; }
+  main { padding-bottom: 84px; }
+  .float-text { font-size: 18px; }
+  .combat-tab { padding: 7px 4px; letter-spacing: 0; }
+  .btn { padding-left: 12px; padding-right: 12px; letter-spacing: 0; }
+}

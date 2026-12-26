@@ -1,0 +1,101 @@
+// Những chỗ phải đổi mã chứ không chỉ đổi chữ. Mỗi mục: [đoạn gốc, đoạn thay].
+// Đoạn gốc phải có đúng một lần trong file; thượng nguồn sửa mất nó thì build dừng và chỉ tên.
+const NAME_RE = "/^(?=.{2,16}$)[A-Za-z0-9_\\u00c0-\\u024f\\u1e00-\\u1eff\\u4e00-\\u9fa5]+(?: [A-Za-z0-9_\\u00c0-\\u024f\\u1e00-\\u1eff\\u4e00-\\u9fa5]+)*$/";
+
+// Tên ghép từ hai mảng: tiếng Trung viết liền, tiếng Việt cần dấu cách. Client và server phải khớp nhau.
+const NAMES = [
+  ["name: tier + CHAPTER_PLACES[", "name: tier + ' ' + CHAPTER_PLACES["],
+  ["icon: tier[0],", "icon: tier.split(' ')[0],"],
+  ["=> tier + CHAPTER_MOBS[", "=> tier + ' ' + CHAPTER_MOBS["],
+  ["{ name: tier + base.name, monster: tier + base.monster,", "{ name: tier + ' ' + base.name, monster: tier + ' ' + base.monster,"],
+];
+
+export const CODE = {
+  'game.js': [
+    ...NAMES,
+    // Đơn vị số: 万/亿/兆 đếm theo 10^4, tiếng Việt đếm theo 10^3
+    [`    if (n >= 1e12) return n / 1e12 + ' 万亿';
+    if (n >= 1e8) return n / 1e8 + ' 亿';
+    if (n >= 1e4) return n / 1e4 + ' 万';
+    return String(n);`,
+     `    const so = (x) => String(x).replace('.', ',');
+    if (n >= 1e12) return so(n / 1e12) + ' nghìn tỷ';
+    if (n >= 1e9) return so(n / 1e9) + ' tỷ';
+    if (n >= 1e6) return so(n / 1e6) + ' triệu';
+    return String(n).replace(/\\B(?=(\\d{3})+$)/g, '.');`],
+    [`    if (n >= 1e12) return trim((n / 1e12).toFixed(2)) + '兆';
+    if (n >= 1e8) return trim((n / 1e8).toFixed(2)) + '亿';
+    return trim((n / 1e4).toFixed(2)) + '万';`,
+     `    const dv = [[1e18, 'Tỷ Tỷ'], [1e15, 'Tr Tỷ'], [1e12, 'K Tỷ'], [1e9, 'Tỷ'], [1e6, 'Tr'], [1e3, 'K']];
+    for (let i = 0; i < dv.length; i++) if (n >= dv[i][0]) {
+      const x = Math.floor(n / dv[i][0] * 100) / 100; // cắt bớt, không làm tròn lên
+      return trim(x.toFixed(2)).replace('.', ',') + dv[i][1];
+    }
+    return String(n);`],
+    ["GEM_TIERS[g.t - 1].name + affixDef(g.k).name + '石'", "'Đá ' + affixDef(g.k).name + ' ' + GEM_TIERS[g.t - 1].name"],
+    ["GEM_TIERS[g.t - 1].name + SHORT_NAME[g.k] + '石'", "'Đá ' + SHORT_NAME[g.k] + ' ' + GEM_TIERS[g.t - 1].name"],
+    ["=> SHORT_NAME[a.k] + (a.v * 100).toFixed(1) + '%'", "=> SHORT_NAME[a.k] + ' ' + (a.v * 100).toFixed(1) + '%'"],
+    ["const text = (name || '') + (icon || '');", "const text = (name || '') + ' ' + (icon || '');"],
+    ["(replay ? '再战第 ' : '挑战第 ') + level + ' ' + unit", "(replay ? 'Đánh lại ' : 'Khiêu chiến ') + unit + ' ' + level"],
+  ],
+  'server/battle.js': NAMES,
+  // Tên Việt dài hơn tên Trung, nới trần độ dài
+  'server/saves.js': [
+    ["it.name.length > 40", "it.name.length > 100"],
+    ["k.length > 24 || !isInt(data.bestiary[k]", "k.length > 80 || !isInt(data.bestiary[k]"],
+    ["data.title.length > 40", "data.title.length > 100"],
+  ],
+  'server/social.js': [
+    ["/^[\\u4e00-\\u9fa5A-Za-z0-9]{2,8}$/", NAME_RE],
+    ["n >= 1e4 ? Math.round(n / 1e4) + ' 万' : String(n)",
+     "n >= 1e6 ? String(Math.round(n / 1e4) / 100).replace('.', ',') + ' triệu' : String(Math.round(n)).replace(/\\B(?=(\\d{3})+$)/g, '.')"],
+  ],
+  'server/auth.js': [
+    ["const USERNAME_RE = /^[A-Za-z0-9_\\u4e00-\\u9fa5]{2,16}$/", `const USERNAME_RE = ${NAME_RE}`],
+    ["const DISPLAY_NAME_RE = /^[A-Za-z0-9_\\u4e00-\\u9fa5]{2,16}$/", `const DISPLAY_NAME_RE = ${NAME_RE}`],
+  ],
+  'local/src/server.js': [["/^[A-Za-z0-9_\\u4e00-\\u9fa5]{2,16}$/", NAME_RE]],
+  'login.js': [["/^[A-Za-z0-9_\\u4e00-\\u9fa5]{2,16}$/", NAME_RE]],
+  // Từ cấm chữ Latin phải so nguyên từ, không thì "Diệu" hay "class" cũng dính
+  'server/moderation.js': [
+    ["const BANNED_WORDS = loadWords();",
+     `const TU_CAM_VIET = ['địt', 'đụ', 'lồn', 'cặc', 'buồi', 'đéo', 'đĩ', 'đĩ mẹ', 'địt mẹ', 'đụ má', 'dit me', 'ditme', 'du ma', 'duma', 'dcm', 'dkm', 'dmm', 'đmm', 'vcl', 'vkl', 'clgt'];
+const LATIN = /^[\\x00-\\x7f]+$/;
+const TAT_CA = loadWords();
+const BANNED_WORDS = TAT_CA.filter((w) => !LATIN.test(w));
+const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 'sex')).concat(TU_CAM_VIET);`],
+    ["  for (const w of hits) {",
+     `  const tung = ' ' + String(text || '').normalize('NFC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim() + ' ';
+  for (const w of TU_LATIN) if (tung.includes(' ' + w + ' ')) hits.push(w);
+  for (const w of hits) {`],
+  ],
+  // Xóa dữ liệu: trang nhúng chặn hộp confirm nên hỏi bằng bấm hai lần, và chặn lần ghi cuối lúc tải lại
+  'local/src/ui.js': [
+    [/ {4}if \(!window\.confirm\('清空本地数据？[^\n]*\)\) return;\n/,
+     `    if (!$('lxWipe').dataset.chac) {
+      $('lxWipe').dataset.chac = '1';
+      status.textContent = 'Toàn bộ tiến độ trong trình duyệt này sẽ mất và không lấy lại được. Nên xuất bản sao lưu trước. Bấm nút xóa lần nữa để xóa.';
+      setTimeout(() => { delete $('lxWipe').dataset.chac; }, 8000);
+      return;
+    }
+`],
+    ["      localStorage.removeItem('lx_local_db_v1');\n", "      globalThis.__lxDaXoa = true;\n      localStorage.removeItem('lx_local_db_v1');\n"],
+  ],
+  'local/src/persist.js': [["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    localStorage.setItem(KEY, text);"]],
+};
+
+export function applyCode(src, file) {
+  for (const [from, to] of CODE[file] || []) {
+    const n = from instanceof RegExp ? (src.match(new RegExp(from.source, 'g')) || []).length : src.split(from).length - 1;
+    if (n !== 1) throw new Error(`${file}: đoạn cần vá có ${n} lần, phải đúng 1. Thượng nguồn đã sửa chỗ này, xem lại i18n/code.mjs:\n${from}`);
+    src = src.replace(from, () => to);
+  }
+  return src;
+}
+
+export const CSS = [
+  [/"PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif/g, '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'],
+  [/"Songti SC", "STSong", "Noto Serif SC", serif/g, '"Palatino Linotype", "Noto Serif", "Times New Roman", serif'],
+  [/content: "锁"/g, 'content: "Khóa"'],
+  [/content: "战力 "/g, 'content: "CL "'],
+];
