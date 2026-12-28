@@ -76,3 +76,40 @@ body #lxLocalPanel .lx-status { word-break: normal; overflow-wrap: anywhere; }
   #boxBtn.pop::before { opacity: 1; }
   #boxBtn.pop::after { opacity: 0; }
 }
+
+/* Thay hình trong SVG trang trí, giữ nguyên nhãn, số và vùng bấm. */
+#resStones + .res-ic { --lh-art: url("assets/linhhap/stone.svg"); }
+#resDust + .res-ic { --lh-art: url("assets/linhhap/shard.svg"); }
+#resSouls + .res-ic { --lh-art: url("assets/linhhap/soul.svg"); }
+:is(#equipGrid, #bagFilterRow) [data-slot="weapon"] { --lh-art: url("assets/linhhap/sword.svg"); }
+:is(#equipGrid, #bagFilterRow) [data-slot="armor"] { --lh-art: url("assets/linhhap/robe.svg"); }
+:is(#equipGrid, #bagFilterRow) [data-slot="ring"] { --lh-art: url("assets/linhhap/ring.svg"); }
+
+:is(#resStones, #resDust, #resSouls) + .res-ic,
+:is(#equipGrid, #bagFilterRow) :is([data-slot="weapon"], [data-slot="armor"], [data-slot="ring"]) .slot-ic {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  background: var(--lh-art) center / contain no-repeat;
+  pointer-events: none;
+}
+:is(#resStones, #resDust, #resSouls) + .res-ic > *,
+:is(#equipGrid, #bagFilterRow) :is([data-slot="weapon"], [data-slot="armor"], [data-slot="ring"]) .slot-ic > * { display: none; }
+#equipGrid :is([data-slot="weapon"], [data-slot="armor"], [data-slot="ring"]) :is(.slot-icon, svg.slot-ic) {
+  width: 24px;
+  height: 24px;
+}
+.panel.bag > h2::before,
+#gongfaList .cave-row::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("assets/linhhap/bag.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+#gongfaList .cave-row::before { background-image: url("assets/linhhap/scroll.svg"); }
