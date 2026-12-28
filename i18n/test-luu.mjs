@@ -15,13 +15,15 @@ const el = () => ({
   addEventListener(t, f) { this['on_' + t] = f; }, appendChild() {}, click() {}, remove() {}, focus() {}, select() {},
   querySelector(s) { return (els[s.slice(1)] ||= el()); },
 });
+let nutLuu;
 let kho = 'cũ', ghiDuoc = true, taiLai = 0, chep = '';
 const db = { exportBytes: () => kho, importBytes: (b) => { kho = b; } };
 new Function('document', 'window', 'navigator', 'location', 'b64encode', 'b64decode', 'flushNow', 'flushSync', 'db',
   ui + '\ninstallUI({ server: { db }, version: 1 });')(
-  { createElement: el, body: el() }, {}, { clipboard: { writeText: async (t) => { chep = t; } } }, { reload: () => taiLai++ },
+  { createElement: el, body: el(), getElementById: id => id === 'setOpenBtn' ? { before: b => { nutLuu = b; } } : null }, {}, { clipboard: { writeText: async (t) => { chep = t; } } }, { reload: () => taiLai++ },
   (x) => x, (x) => x, async () => ghiDuoc, () => ghiDuoc, db);
 
+assert.equal(nutLuu.id, 'lxLocalBtn');
 const dan = (text) => { els.lxImportText.value = text; els.lxImportText.on_change(); };
 const tot = JSON.stringify({ type: 'lx-local-backup', v: 1, db: 'mới' });
 

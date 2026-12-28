@@ -96,6 +96,64 @@ export const CODE = {
       return true;
     };
     window.addEventListener('beforeunload', () => { save(); cloudFlushNow(); });`],
+    // Gợi ý Mặc nhanh ở Tu luyện: tách phần chọn của autoEquip thành planEquip() để hai nơi dùng chung.
+    // planEquip chỉ thử đồ rồi trả lại như cũ, không mặc, không lưu.
+    ["  function autoEquip(silent) {", "  function planEquip(silent) {"],
+    ["    if (!bestPlan) {", `    return { vowSkipped, before, bestPlan, bestPower };
+  }
+
+  let goiYDirty = true;
+  let goiYPower, goiYOrdeal;
+  function paintEquipHint() {
+    if (document.hidden) return;
+    const trang = document.querySelector('.tab-page.active[data-page="xiu"]');
+    if (!trang) return;
+    const power = realPower();
+    if (!goiYDirty && power === goiYPower && state.ordeal.active === goiYOrdeal) return;
+    goiYDirty = false;
+    goiYPower = power;
+    goiYOrdeal = state.ordeal.active;
+    const plan = planEquip(true);
+    let nut = document.getElementById('lhGoiY');
+    if (!nut) {
+      if (!plan?.bestPlan) return;
+      const cho = trang.querySelector('.stage > p.muted');
+      if (!cho) return;
+      nut = document.createElement('button');
+      nut.id = 'lhGoiY';
+      nut.type = 'button';
+      nut.className = 'mini';
+      nut.addEventListener('click', chiToiMacNhanh);
+      const hang = document.createElement('div');
+      hang.className = 'lh-toc-do';
+      cho.before(hang);
+      hang.append(cho, nut);
+    }
+    nut.hidden = !plan?.bestPlan;
+    if (!nut.hidden) nut.textContent = 'Xem Mặc nhanh\\n+' + fmt(plan.bestPower - plan.before) + ' chiến lực ›';
+  }
+
+  function chiToiMacNhanh() {
+    setTopTab('equip', pageDir('equip'));
+    const nut = $('autoEquip');
+    const bang = nut.closest('.panel');
+    if (bang) bang.classList.remove('folded');
+    nut.scrollIntoView({ block: 'center' });
+    nut.focus({ preventScroll: true });
+    nut.classList.add('lh-chi');
+    setTimeout(() => nut.classList.remove('lh-chi'), 2500);
+  }
+
+  function autoEquip(silent) {
+    const plan = planEquip(silent);
+    if (!plan) return 0;
+    const { vowSkipped, before, bestPlan, bestPower } = plan;
+    if (!bestPlan) {`],
+    // Dùng nhịp vẽ sẵn có. Đổi túi hoặc trang bị thì đánh dấu cần tính lại, kể cả khi túi đầy.
+    ["    bagDirty = false;", "    bagDirty = false;\n    goiYDirty = true;"],
+    ["  function setTopTab(name, dir) {", "  function setTopTab(name, dir) {\n    if (name === 'xiu') queueMicrotask(paintEquipHint);"],
+    ["  function renderNow() {", "  function renderNow() {\n    paintEquipHint();"],
+
   ],
   'server/battle.js': NAMES,
   // Tên Việt dài hơn tên Trung, nới trần độ dài
@@ -130,6 +188,8 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
   ],
   // Xóa dữ liệu: trang nhúng chặn hộp confirm nên hỏi bằng bấm hai lần, và chặn lần ghi cuối lúc tải lại
   'local/src/ui.js': [
+    // Nút Bản lưu nằm trong header cạnh cài đặt; trang không có header mới để nổi ở góc như cũ
+    ["  document.body.appendChild(btn);\n", "  const caiDat = document.getElementById('setOpenBtn');\n  if (caiDat) caiDat.before(btn);\n  else document.body.appendChild(btn);\n"],
     [/ {4}if \(!window\.confirm\('清空本地数据？[^\n]*\)\) return;\n/,
      `    if (!$('lxWipe').dataset.chac) {
       $('lxWipe').dataset.chac = '1';
@@ -202,7 +262,7 @@ export async function flushNow(dbSync) {
 export const MOT_NGUOI = {
   'index.html': [
     ['Tiến độ lưu trên máy chủ · đổi thiết bị, đăng nhập cùng tài khoản là tự khôi phục',
-     'Tiến độ lưu trong trình duyệt này · đổi máy thì bấm “Bản lưu” ở góc trái để xuất rồi nhập'],
+     'Tiến độ lưu trong trình duyệt này · đổi máy thì bấm “Bản lưu” cạnh nút cài đặt để xuất rồi nhập'],
     ['Đặt lại sẽ xóa sạch tiến độ trên máy và trên máy chủ, không thể khôi phục.',
      'Đặt lại sẽ xóa sạch tiến độ trong trình duyệt này, không thể khôi phục. Nên xuất tệp sao lưu trước.'],
   ],

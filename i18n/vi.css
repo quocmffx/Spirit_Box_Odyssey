@@ -24,12 +24,46 @@ a.auth-submit { display: block; text-align: center; text-decoration: none; }
   .combat-tab { padding: 7px 4px; letter-spacing: 0; }
   .btn { padding-left: 12px; padding-right: 12px; letter-spacing: 0; }
 }
-/* Nút Bản lưu của bản một người: màn hẹp thì nhấc lên trên thanh tab, không che tab Trang bị */
+/* Nút Bản lưu của bản một người nằm trong header. Trang không có header thì vẫn nổi, nhấc khỏi thanh tab. */
+body .user-area #lxLocalBtn { position: static; z-index: auto; white-space: nowrap; }
+.top .user-area { flex-wrap: wrap; }
 @media (max-width: 740px) {
-  body #lxLocalBtn { bottom: 70px; }
-  body #lxLocalPanel { bottom: 106px; max-height: calc(100vh - 116px); overflow-y: auto; }
-  body:has(#lxLocalBtn) main { padding-bottom: 116px; }
+  body > #lxLocalBtn { bottom: 70px; }
+  .top .user-area { gap: 5px; }
+  .top .user-area :is(#lxLocalBtn, #userChip, #logoutBtn) { padding-inline: 8px; }
 }
+@media (max-width: 540px) and (max-height: 700px) {
+  /* Chừa chỗ cho thao tác mở và gợi ý phía trên hàng tab cố định. */
+  .top { padding-block: 7px; row-gap: 4px; margin-bottom: 7px; }
+  .top-badges { row-gap: 3px; }
+  .panel.stage { padding-top: 7px; }
+  .panel.stage .box-wrap { padding: 5px; margin-bottom: 4px; }
+  .panel.stage .box { height: 110px; }
+  .panel.stage .actions { margin: 8px 0 0; }
+  .panel.stage .actions .btn { padding: 6px 8px; min-height: 44px; }
+  .stage > p.muted, .stage > .buff { margin-top: 5px; }
+}
+/* Bảng Bản lưu: neo mép trên, chừa thanh tab, cuộn bên trong, hàng tiêu đề và nút đóng luôn thấy */
+body #lxLocalPanel {
+  top: 10px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: calc(100vh - 86px);
+  max-height: calc(100dvh - 86px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+body #lxLocalPanel .lx-panel-head { position: sticky; top: 0; background: rgb(16, 22, 20); }
+body #lxLocalPanel .lx-x { min-width: 40px; min-height: 36px; font-size: 22px; }
+
+/* Gợi ý Mặc nhanh ở Tu luyện */
+.lh-toc-do { display: flex; width: 100%; gap: 8px; align-items: center; justify-content: center; margin-top: 6px; }
+.lh-toc-do p.muted { margin: 0; text-align: center; font-size: 12px; line-height: 1.4; }
+.lh-toc-do strong { color: var(--gold-2); font-variant-numeric: tabular-nums; }
+#lhGoiY { flex: none; min-height: 40px; padding: 5px 10px; max-width: 55%; white-space: pre-line; line-height: 1.35; }
+#lhGoiY[hidden] { display: none; }
+#autoEquip.lh-chi { outline: 3px solid #ffd76b; outline-offset: 3px; }
 /* Mục giới thiệu tính năng: điều kiện mở khóa xuống dòng dưới ở mọi khổ, vì khung chính chỉ rộng 560px */
 .guide-row { flex-wrap: wrap; }
 .guide-row .g-main { flex: 1 1 calc(100% - 48px); }
