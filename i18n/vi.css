@@ -63,7 +63,29 @@ body #lxLocalPanel .lx-x { min-width: 40px; min-height: 36px; font-size: 22px; }
 .lh-toc-do strong { color: var(--gold-2); font-variant-numeric: tabular-nums; }
 #lhGoiY { flex: none; min-height: 40px; padding: 5px 10px; max-width: 55%; white-space: pre-line; line-height: 1.35; }
 #lhGoiY[hidden] { display: none; }
-#autoEquip.lh-chi { outline: 3px solid #ffd76b; outline-offset: 3px; }
+#autoEquip.lh-chi, #breakBtn.lh-chi { outline: 3px solid #ffd76b; outline-offset: 3px; }
+/* Gợi ý đột phá nằm trong dòng chảy của header nên không che nút nào. */
+#lhDotPha { flex: none; min-height: 32px; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+#lhDotPha[hidden] { display: none; }
+/* Điểm danh: thường là nút chính cả hàng, may rủi viền đứt màu đỏ, lịch sử chỉ là liên kết. */
+.signin-row .signin-actions { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 100%; gap: 6px; margin-left: 0; }
+.signin-row .signin-actions .mini { min-height: 40px; max-width: none; }
+.signin-row .signin-actions #signInBtn { grid-column: 1 / -1; min-height: 44px; font-size: 13px; font-weight: 700; background: #e8c468; border-color: #e8c468; color: #1b1608; }
+/* Bản gốc ép màu .mini bằng !important ở giao diện sáng. */
+#signInBox :is(#signLogBtn, #signGambleBtn, .signin-done) { background: transparent !important; box-shadow: none; color: var(--text) !important; }
+#signInBox #signGambleBtn { border: 1px dashed currentColor !important; color: var(--red) !important; }
+#signInBox #signLogBtn { border: 0 !important; text-decoration: underline; text-underline-offset: 3px; }
+#signInBox .signin-done { grid-column: 1 / -1; justify-content: center; min-height: 0; opacity: 1; }
+#signInBox .signin-done ~ #signLogBtn { grid-column: 1 / -1; }
+@media (max-width: 380px) {
+  .top:has(#lhDotPha:not([hidden])) .brand-text h1 { font-size: 16px; }
+  #lhDotPha { padding-inline: 6px; font-size: 11px; }
+}
+@media (max-width: 350px) {
+  .top:has(#lhDotPha:not([hidden])) .brand-text h1 { font-size: 14px; letter-spacing: 0; }
+  .top .user-area { gap: 3px; }
+  .top .user-area :is(#lxLocalBtn, #userChip, #logoutBtn) { padding-inline: 5px; }
+}
 /* Mục giới thiệu tính năng: điều kiện mở khóa xuống dòng dưới ở mọi khổ, vì khung chính chỉ rộng 560px */
 .guide-row { flex-wrap: wrap; }
 .guide-row .g-main { flex: 1 1 calc(100% - 48px); }

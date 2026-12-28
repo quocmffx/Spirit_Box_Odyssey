@@ -123,7 +123,7 @@ export const CODE = {
       nut.id = 'lhGoiY';
       nut.type = 'button';
       nut.className = 'mini';
-      nut.addEventListener('click', chiToiMacNhanh);
+      nut.addEventListener('click', () => chiToiNut('equip', 'autoEquip'));
       const hang = document.createElement('div');
       hang.className = 'lh-toc-do';
       cho.before(hang);
@@ -133,9 +133,9 @@ export const CODE = {
     if (!nut.hidden) nut.textContent = 'Xem Mặc nhanh\\n+' + fmt(plan.bestPower - plan.before) + ' chiến lực ›';
   }
 
-  function chiToiMacNhanh() {
-    setTopTab('equip', pageDir('equip'));
-    const nut = $('autoEquip');
+  function chiToiNut(tab, id) {
+    setTopTab(tab, pageDir(tab));
+    const nut = $(id);
     const bang = nut.closest('.panel');
     if (bang) bang.classList.remove('folded');
     nut.scrollIntoView({ block: 'center' });
@@ -152,7 +152,30 @@ export const CODE = {
     // Dùng nhịp vẽ sẵn có. Đổi túi hoặc trang bị thì đánh dấu cần tính lại, kể cả khi túi đầy.
     ["    bagDirty = false;", "    bagDirty = false;\n    goiYDirty = true;"],
     ["  function setTopTab(name, dir) {", "  function setTopTab(name, dir) {\n    if (name === 'xiu') queueMicrotask(paintEquipHint);"],
-    ["  function renderNow() {", "  function renderNow() {\n    paintEquipHint();"],
+    // Gợi ý đột phá ở header, thấy được từ mọi tab. Theo đúng trạng thái breakBtn vừa vẽ, chỉ dẫn tới chứ không bấm hộ.
+    ["      $('breakBtn').disabled = !enough;\n    }\n", "      $('breakBtn').disabled = !enough;\n    }\n    paintBreakHint();\n"],
+    ["  function renderNow() {\n", `  function paintBreakHint() {
+    const khoa = $('breakBtn').disabled;
+    let nut = document.getElementById('lhDotPha');
+    if (!nut) {
+      if (khoa) return;
+      const cho = document.querySelector('.top .brand');
+      if (!cho) return;
+      nut = document.createElement('button');
+      nut.id = 'lhDotPha';
+      nut.type = 'button';
+      nut.className = 'mini';
+      nut.textContent = 'Xem đột phá ›';
+      nut.title = 'Đủ tu vi, xem cảnh giới kế tiếp';
+      nut.addEventListener('click', () => chiToiNut('xiu', 'breakBtn'));
+      cho.after(nut);
+    }
+    if (nut.hidden !== khoa) nut.hidden = khoa;
+  }
+
+  function renderNow() {
+    paintEquipHint();
+`],
 
   ],
   'server/battle.js': NAMES,
