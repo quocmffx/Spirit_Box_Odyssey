@@ -12,6 +12,25 @@ const NAMES = [
 
 export const CODE = {
   'game.js': [
+    // Hai ô linh thạch luôn vẽ cùng nhịp. Bỏ hai mục này khi upstream đã nhận.
+    ["$('stones').textContent = fmt(state.stones);", "paintStones();"],
+    [`  function paintResources() {
+    const power = fmt(realPower());
+    if (resSig.power !== power) { resSig.power = power; $('resPower').textContent = power; }
+    const stones = fmt(state.stones);
+    if (resSig.stones !== stones) { resSig.stones = stones; $('resStones').textContent = stones; }`,
+     `  function paintStones() {
+    const stones = fmt(state.stones);
+    if (resSig.stones === stones) return;
+    resSig.stones = stones;
+    $('resStones').textContent = stones;
+    $('stones').textContent = stones;
+  }
+
+  function paintResources() {
+    const power = fmt(realPower());
+    if (resSig.power !== power) { resSig.power = power; $('resPower').textContent = power; }
+    paintStones();`],
     ...NAMES,
     // 紫 còn là chữ trong danh hiệu (Tử), riêng màu lệnh truy nã phải là Tím
     ["{ key: 'zi',  name: '紫',", "{ key: 'zi',  name: 'Tím',"],
