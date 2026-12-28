@@ -324,6 +324,15 @@ export async function flushNow(dbSync) {
     ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);"],
   ],
   'local/src/boot.js': [
+    // Trình duyệt không có WebAssembly (giả lập MuMu, iPhone bật chế độ phong tỏa): nạp bản sql.js thuần JS, cùng phiên bản 1.13.0, chậm hơn nhưng chơi được
+    ["  if (typeof initSqlJs !== 'function')", `  if (typeof WebAssembly === 'undefined') await new Promise((ok, hong) => {
+    const s = document.createElement('script');
+    s.src = 'local/vendor/sql-asm.js';
+    s.onload = ok;
+    s.onerror = () => hong(new Error('sql-asm.js'));
+    document.body.appendChild(s);
+  });
+  if (typeof initSqlJs !== 'function')`],
     // Đóng trang: nén gzip không kịp xong, ghi thẳng; không được (hết hạn mức) mới thử bản nén
     ["window.addEventListener('pagehide', () => { persist.flushNow(server.db); });",
      "window.addEventListener('pagehide', () => { if (!persist.flushSync(server.db)) persist.flushNow(server.db); });"],

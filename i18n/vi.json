@@ -6190,7 +6190,7 @@
   "[local] 存档损坏，已隔离为全新开局（原档保留在 localStorage lx_local_db_v1.corrupt）": "[local] dữ liệu lưu bị hỏng, đã cách ly và bắt đầu mới (bản cũ còn trong localStorage lx_local_db_v1.corrupt)",
   "检测到另一个本地版标签页：两端会互相覆盖存档，请只保留一个标签页游玩。": "Phát hiện một thẻ khác đang mở bản chơi trên máy: hai bên sẽ ghi đè dữ liệu lưu của nhau, hãy chỉ giữ một thẻ để chơi.",
   "[local] 启动失败": "[local] khởi động thất bại",
-  "本地版启动失败：⟦0⟧（请重开页面；反复失败请清空浏览器存储）": "Bản chơi trên máy khởi động thất bại: ⟦0⟧ (hãy mở lại trang; nếu vẫn lỗi, hãy xóa bộ nhớ trình duyệt)",
+  "本地版启动失败：⟦0⟧（请重开页面；反复失败请清空浏览器存储）": "Bản chơi trên máy khởi động thất bại: ⟦0⟧ (hãy tải lại trang, hoặc mở bằng Chrome hay Safari bản mới; đừng xóa dữ liệu trình duyệt kẻo mất tiến độ)",
   "zh-CN": "vi",
   "width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no",
   "灵匣纪元 · Spirit Box Odyssey · 单机版": "Linh Hạp Kỷ Nguyên · Bản một người",

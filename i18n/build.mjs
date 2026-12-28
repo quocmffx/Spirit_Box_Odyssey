@@ -43,6 +43,7 @@ for (const f of ['game.js', 'styles.css', 'theme-boot.js', 'favicon.svg', 'favic
   'local/local-bundle.js', 'local/local.css', 'local/vendor/sql-wasm.js', 'local/vendor/sql-wasm-b64.js', 'local/vendor/LICENSE.sql-js.txt']) {
   cpSync(path.join(SRV, f), path.join(OUT, f), { recursive: true });
 }
+cpSync(path.join(ROOT, 'i18n/vendor/sql-asm.js'), path.join(OUT, 'local/vendor/sql-asm.js'));
 cpSync(path.join(SRV, 'local/login.html'), path.join(OUT, 'login.html'));
 const html = read(path.join(SRV, 'local/index.html'));
 if (!html.includes('<base href="../">')) throw new Error('local/index.html thiếu <base>, xem lại scripts/build-local.mjs');
