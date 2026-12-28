@@ -80,6 +80,8 @@ export const CODE = {
      "    $('battleEnemyHpText').textContent = maxE === 1e15 ? 'Đã gây ' + fmt(maxE - Math.max(0, ehp)) + ' sát thương' : fmt(Math.max(0, ehp)) + ' / ' + fmt(maxE);"],
     ["      return '<p class=\"result-title\">战斗失败</p>' + base +",
      "      if (b.result.enemyHp === 1e15) return '<p class=\"result-title\">Xong một lượt đánh</p>' + base + '<p>Sát thương đã trừ vào thanh máu chung.</p>';\n      return '<p class=\"result-title\">战斗失败</p>' + base +"],
+    // Mức gốc 0.06 gần như không nghe được trên loa điện thoại. 0.3125 vẫn chừa chỗ cho vài nốt chồng nhau, không vỡ tiếng.
+    ["Math.max(0.0002, 0.06 * vol)", "Math.max(0.0002, 0.3125 * vol)"],
     // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
     ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
      "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
