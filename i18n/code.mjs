@@ -82,6 +82,8 @@ export const CODE = {
      "      if (b.result.enemyHp === 1e15) return '<p class=\"result-title\">Xong một lượt đánh</p>' + base + '<p>Sát thương đã trừ vào thanh máu chung.</p>';\n      return '<p class=\"result-title\">战斗失败</p>' + base +"],
     // Mức gốc 0.06 gần như không nghe được trên loa điện thoại. 0.3125 vẫn chừa chỗ cho vài nốt chồng nhau, không vỡ tiếng.
     ["Math.max(0.0002, 0.06 * vol)", "Math.max(0.0002, 0.3125 * vol)"],
+    // Mở hạp tự động 60 giây mới lưu một lần, máy tắt ngang là mất cả phút
+    ["    if (opened > 0 && now - lastSave > 60000) {", "    if (opened > 0 && now - lastSave > 15000) {"],
     // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
     ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
      "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
@@ -282,9 +284,9 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
       return;
     }
 `],
-    ["      localStorage.removeItem('lx_local_db_v1');\n", "      globalThis.__lxDaXoa = true;\n      localStorage.removeItem('lx_local_db_v1');\n"],
+    ["      localStorage.removeItem('lx_local_db_v1');\n", "      globalThis.__lxDaXoa = true;\n      await xoaKhoDoi();\n      localStorage.removeItem('lx_local_db_v1');\n"],
     // Nhập bản lưu: ghi ngay rồi khóa ghi, không thì lần lưu lúc tải lại đè tiến độ cũ lên bản vừa nhập
-    ["import { b64encode, b64decode, flushNow } from './persist.js';", "import { b64encode, b64decode, flushNow, flushSync } from './persist.js';"],
+    ["import { b64encode, b64decode, flushNow } from './persist.js';", "import { b64encode, b64decode, flushNow, flushSync, xoaKhoDoi } from './persist.js';"],
     // Ghi không được (hết hạn mức) thì trả kho về như cũ và không tải lại, kẻo tưởng đã nhập
     ["    $('lxImportDo').onclick = async () => {\n", "    $('lxImportDo').onclick = async () => {\n      const cu = db.exportBytes();\n"],
     ["      await flushNow(db);\n      location.reload();",
@@ -302,6 +304,73 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
     ["    const text = backupJson();", "    const text = await backupJson();\n    if (!text) return;"],
   ],
   'local/src/persist.js': [
+    // Chrome gom và hoãn ghi localStorage xuống đĩa tới cả phút, trình duyệt bị tắt ngang là mất đoạn đó.
+    // IndexedDB ghi ngay, nên giữ thêm một bản ở đó, lúc mở lấy bản mới hơn. Dấu KEY_LUC mang giờ ghi kèm mã băm
+    // của bản lưu: không khớp tức là bản cũ của game đã ghi sau (lúc lùi phiên bản), khi đó tin localStorage.
+    // Còn dấu mà mất bản lưu tức là đã cố ý xóa. Xóa thì ghi bia mộ (text null) vào kho đôi, không chỉ gỡ bản ghi,
+    // vì lệnh xóa ở localStorage cũng có thể bị Chrome đánh rơi.
+    ["// ---------- 读档 ----------", `const KEY_LUC = KEY + '.luc';
+let lucCuoi = 0, khoTreo = false;
+
+function dau(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return text.length + ':' + (h >>> 0).toString(36);
+}
+
+// Giờ ghi luôn tăng, kể cả khi đồng hồ máy bị vặn lùi
+function lucMoi() {
+  lucCuoi = Math.max(Date.now(), lucCuoi + 1);
+  return lucCuoi;
+}
+
+function khoDoi(viec, cho = 2000) {
+  return new Promise((xong) => {
+    const h = setTimeout(() => xong('treo'), cho);
+    const ra = (v) => { clearTimeout(h); xong(v); };
+    try {
+      const mo = indexedDB.open('lx_local_kho_doi', 1);
+      mo.onupgradeneeded = () => mo.result.createObjectStore('luu');
+      mo.onerror = () => ra(null);
+      mo.onsuccess = () => {
+        try {
+          const db = mo.result;
+          const tx = db.transaction('luu', 'readwrite');
+          const yc = viec(tx.objectStore('luu'));
+          tx.oncomplete = () => { db.close(); ra(yc.result === undefined ? null : yc.result); };
+          tx.onabort = () => { db.close(); ra(null); };
+        } catch (e) { ra(null); }
+      };
+    } catch (e) { ra(null); }
+  });
+}
+
+function ghiKhoDoi(text) {
+  const luc = lucMoi();
+  try { localStorage.setItem(KEY_LUC, luc + '|' + dau(text)); } catch (e) { /* hết chỗ: vẫn còn kho kia */ }
+  // Lúc mở chưa đọc được kho đôi thì phiên này không ghi vào đó, kẻo đè mất bản mới hơn đang nằm bên trong
+  if (!khoTreo) khoDoi((k) => k.put({ luc, text }, KEY));
+}
+
+export async function xoaKhoDoi() {
+  const luc = lucMoi();
+  try { localStorage.setItem(KEY_LUC, luc + '|xoa'); } catch (e) { /* bỏ qua */ }
+  await khoDoi((k) => k.put({ luc, text: null }, KEY));
+}
+
+async function banMoiHon(text) {
+  const ghi = localStorage.getItem(KEY_LUC);
+  const b = await khoDoi((k) => k.get(KEY), ghi ? 8000 : 2000);
+  const m = (ghi || '').split('|');
+  lucCuoi = Math.max(Number(m[0]) || 0, (b && b.luc) || 0);
+  if (b === 'treo') { khoTreo = true; return text; }
+  if (!b || !b.luc) return text;
+  if (!text) return ghi ? null : b.text;
+  return m[1] === dau(text) && b.luc > Number(m[0]) ? b.text : text;
+}
+
+// ---------- 读档 ----------`],
+    ["  if (!text) return null;\n  if (text.startsWith('gz1:')) {", "  text = await banMoiHon(text);\n  if (!text) return null;\n  if (text.startsWith('gz1:')) {"],
     // Nén gzip là bất đồng bộ, trang đóng trước khi nén xong thì mất. flushSync ghi thẳng bản chưa nén;
     // lần ghi nén nào bắt đầu trước đó phải bỏ, kẻo đè dữ liệu cũ lên. Lần lưu thường sau đó tự nén lại.
     ["export async function flushNow(dbSync) {", `let lanGhiNgay = 0;
@@ -310,7 +379,9 @@ export function flushSync(dbSync) {
   if (globalThis.__lxDaXoa) return false;
   if (flushTimer) { clearTimeout(flushTimer); flushTimer = 0; }
   try {
-    localStorage.setItem(KEY, 'raw1:' + b64encode(dbSync.exportBytes()));
+    const ban = 'raw1:' + b64encode(dbSync.exportBytes());
+    localStorage.setItem(KEY, ban);
+    ghiKhoDoi(ban);
     lanGhiNgay++;
     return true;
   } catch (e) {
@@ -321,7 +392,7 @@ export function flushSync(dbSync) {
 
 export async function flushNow(dbSync) {
   const lan = lanGhiNgay;`],
-    ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);"],
+    ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);\n    ghiKhoDoi(text);"],
   ],
   'local/src/boot.js': [
     // Trình duyệt không có WebAssembly (giả lập MuMu, iPhone bật chế độ phong tỏa): nạp bản sql.js thuần JS, cùng phiên bản 1.13.0, chậm hơn nhưng chơi được

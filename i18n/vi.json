@@ -6162,7 +6162,7 @@
   "当前浏览器不支持解压存档": "Trình duyệt hiện tại không hỗ trợ giải nén dữ liệu lưu",
   "存档格式未知": "Định dạng dữ liệu lưu không xác định",
   "[local-persist] localStorage 写入失败（配额？）": "[local-persist] ghi localStorage thất bại (hết hạn mức?)",
-  "本地存档空间不足：请导出备份后清理浏览器存储，当前进度仍可游玩，但关页可能丢失。": "Không đủ chỗ lưu dữ liệu trên máy: hãy xuất bản sao lưu rồi dọn bộ nhớ trình duyệt. Vẫn chơi tiếp được, nhưng đóng trang có thể mất tiến độ.",
+  "本地存档空间不足：请导出备份后清理浏览器存储，当前进度仍可游玩，但关页可能丢失。": "Không đủ chỗ lưu dữ liệu trên máy: hãy bấm “Bản lưu” xuất tệp sao lưu và giải phóng bớt chỗ trên máy, đừng xóa dữ liệu trang này. Vẫn chơi tiếp được, nhưng đóng trang có thể mất tiến độ.",
   "存档": "Bản lưu",
   "本地版存档：导出 / 导入 / 清空": "Dữ liệu lưu trên máy: xuất / nhập / xóa sạch",
   "<div class=\"lx-panel-head\"><b>本地版存档</b><button type=\"button\" class=\"lx-x\" id=\"lxLocalClose\">×</button></div>": "<div class=\"lx-panel-head\"><b>Dữ liệu lưu trên máy</b><button type=\"button\" class=\"lx-x\" id=\"lxLocalClose\">×</button></div>",
