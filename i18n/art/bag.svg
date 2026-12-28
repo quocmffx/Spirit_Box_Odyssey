@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="bg-gold" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFF8E0"/>
+      <stop offset="30%" stop-color="#ECD194"/>
+      <stop offset="70%" stop-color="#C2954B"/>
+      <stop offset="100%" stop-color="#6F4A1C"/>
+    </linearGradient>
+    <linearGradient id="bg-jade-main" x1="20%" y1="12%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#6DF4C8"/>
+      <stop offset="32%" stop-color="#1E9E7A"/>
+      <stop offset="72%" stop-color="#0D4B41"/>
+      <stop offset="100%" stop-color="#061D20"/>
+    </linearGradient>
+    <linearGradient id="bg-jade-lit" x1="10%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#9EFFDF"/>
+      <stop offset="40%" stop-color="#2BB88E"/>
+      <stop offset="100%" stop-color="#0E4E43"/>
+    </linearGradient>
+    <linearGradient id="bg-jade-dark" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#187D63"/>
+      <stop offset="55%" stop-color="#0A3934"/>
+      <stop offset="100%" stop-color="#061619"/>
+    </linearGradient>
+    <linearGradient id="bg-mint" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#F0FFFA"/>
+      <stop offset="38%" stop-color="#7CF9CF"/>
+      <stop offset="82%" stop-color="#1BA27B"/>
+      <stop offset="100%" stop-color="#07322C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black silhouette backing -->
+  <g fill="#061316" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 15 L41 12 L48 16 L55 12 L65 15 L60 31 L36 31 Z" stroke-width="6"/>
+    <path d="M35 31 C20 39 16 54 18 67 C20 79 33 85 48 85 C63 85 76 79 78 67 C80 54 76 39 61 31 Z" stroke-width="6.5"/>
+    <path d="M33 34 C25 40 22 48 20 53" stroke-width="5.5"/>
+    <path d="M63 34 C71 40 74 48 76 53" stroke-width="5.5"/>
+  </g>
+
+  <!-- Flared Ruffled Pouch Top (3 sculpted jade silk pleats) -->
+  <path d="M30.5 15.5 L39 29.5 L35.5 31 L27.5 22 Z" fill="url(#bg-jade-lit)" stroke="#07191C" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M65.5 15.5 L57 29.5 L60.5 31 L68.5 22 Z" fill="url(#bg-jade-dark)" stroke="#07191C" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M31 15.5 L41 12.2 L48 16.2 L55 12.2 L65 15.5 L59.5 30.5 L36.5 30.5 Z" fill="url(#bg-jade-main)" stroke="url(#bg-gold)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Pleat shadow creases inside top ruffle -->
+  <line x1="41.5" y1="14" x2="43.5" y2="28.5" stroke="#071D20" stroke-width="2" stroke-linecap="round"/>
+  <line x1="54.5" y1="14" x2="52.5" y2="28.5" stroke="#071D20" stroke-width="2" stroke-linecap="round"/>
+  <path d="M34 16.5 L40.5 14.5" fill="none" stroke="#BAFFE7" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Plump Qiankun Pouch Body -->
+  <path d="M35.5 31.5 C21 39.5 16.5 54 18.5 67 C20.5 78.5 33 84.8 48 84.8 C63 84.8 75.5 78.5 77.5 67 C79.5 54 75 39.5 60.5 31.5 Z" fill="url(#bg-jade-main)"/>
+
+  <!-- Spherical 3-lobe cloisonne volume shading -->
+  <!-- Left lit lobe highlight -->
+  <path d="M37 33 C25 41 21 53 23 65 C24.5 73.5 31 79.5 39 81.5 C32 75 30 62 32 49 C33 42 35 37 37 33 Z" fill="url(#bg-jade-lit)" opacity="0.78"/>
+  <!-- Right deep shadow lobe -->
+  <path d="M59 33 C71 41 75 53 73 65 C71.5 73.5 65 79.5 57 81.5 C64 75 66 62 64 49 C63 42 61 37 59 33 Z" fill="url(#bg-jade-dark)" opacity="0.88"/>
+  <!-- Crisp upper-left jade-mint silk sheen -->
+  <path d="M29 43 C24.5 49 23 56.5 24 63" fill="none" stroke="#B6FFE6" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Champagne gold cloisonne vertical seam ribs -->
+  <path d="M39.5 33.5 C33 46 31.5 64 38 82.8" fill="none" stroke="url(#bg-gold)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56.5 33.5 C63 46 64.5 64 58 82.8" fill="none" stroke="url(#bg-gold)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ornate champagne gold bottom base band -->
+  <path d="M22.5 73.5 C29 79.5 38 82 48 82 C58 82 67 79.5 73.5 73.5" fill="none" stroke="url(#bg-gold)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Outer champagne gold cloisonne body border -->
+  <path d="M35.5 31.5 C21 39.5 16.5 54 18.5 67 C20.5 78.5 33 84.8 48 84.8 C63 84.8 75.5 78.5 77.5 67 C79.5 54 75 39.5 60.5 31.5" fill="none" stroke="url(#bg-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Drawstring Gold Cords & Jade-Mint Tassel Drops -->
+  <path d="M35 33 C27 38.5 23 45.5 20.5 52" fill="none" stroke="url(#bg-gold)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M61 33 C69 38.5 73 45.5 75.5 52" fill="none" stroke="url(#bg-gold)" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="20,49.5 23.5,54.5 19.5,58.5 16.5,54" fill="url(#bg-mint)" stroke="url(#bg-gold)" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="76,49.5 79.5,54 76.5,58.5 72.5,54.5" fill="url(#bg-mint)" stroke="url(#bg-gold)" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Cinched Champagne Gold Cloisonne Collar -->
+  <rect x="33.5" y="27.5" width="29" height="7" rx="3.5" fill="url(#bg-gold)" stroke="#061417" stroke-width="1.8"/>
+  <line x1="36.5" y1="29.6" x2="59.5" y2="29.6" stroke="#FFF9E6" stroke-width="1.2" stroke-linecap="round" opacity="0.88"/>
+  <!-- Center knot stud -->
+  <polygon points="48,26.2 52.5,31 48,35.8 43.5,31" fill="url(#bg-gold)" stroke="#061417" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="48" cy="31" r="1.8" fill="#A6FFE3"/>
+
+  <!-- Central Octagonal Cloisonne Qiankun Emblem (pure geometric, no text) -->
+  <polygon points="48,43.5 58,47.5 62,57.5 58,67.5 48,71.5 38,67.5 34,57.5 38,47.5" fill="#071E21" stroke="url(#bg-gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Inner geometric compass/star inlay -->
+  <polygon points="48,47.5 51.5,54 58,57.5 51.5,61 48,67.5 44.5,61 38,57.5 44.5,54" fill="url(#bg-mint)" stroke="url(#bg-gold)" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="48,52.5 52.8,57.5 48,62.5 43.2,57.5" fill="#F0FFFA" opacity="0.9"/>
+</svg>

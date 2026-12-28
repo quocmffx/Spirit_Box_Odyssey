@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh Hạp · Bộ vật phẩm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c1d;color:#f3dfab;font:15px system-ui}main{max-width:940px;margin:auto;padding:28px 20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:normal 32px "Times New Roman",serif;margin:0}button{color:inherit;font:inherit;cursor:pointer;background:none;border:1px solid #997e50;border-radius:8px;padding:10px 14px}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}figure{margin:0;text-align:center;padding:16px 4px 12px;border:1px solid #a4864c4a;background:radial-gradient(ellipse at top,#26423d,#111b22);border-radius:14px}figure:nth-child(-n+2){grid-column:span 2}figure>img{display:block;margin:auto;max-width:100%;height:86px}figure:nth-child(-n+2)>img{height:160px}figcaption{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:8px}figcaption img{width:28px;height:28px}body.light{background:#eae8d9;color:#493716}.light figure{background:#faf6e9}button:focus-visible{outline:2px solid currentColor}@media(max-width:570px){section{grid-template-columns:repeat(2,1fr)}figure:nth-child(-n+2)>img{height:120px}figure:nth-child(-n+2){grid-column:span 1}main{padding:16px 10px}h1{font-size:24px}}
+</style>
+<main><header><h1>Linh Hạp · Vật phẩm</h1><button id="toggle" aria-pressed="false">Đổi nền</button></header><section></section></main>
+<script>
+const names={closed:'Hạp ngọc',open:'Mở hạp',sword:'Kiếm',robe:'Áo',ring:'Nhẫn',bag:'Túi đồ',stone:'Linh thạch',shard:'Mảnh vụn',soul:'Khí hồn',scroll:'Bí kíp'}
+for(const [id,name] of Object.entries(names)){
+ const figure=document.createElement('figure'),icon=new Image(),caption=document.createElement('figcaption')
+ icon.src='art/'+id+'.svg';icon.alt=''
+ if(!['closed','open'].includes(id)) caption.append(icon.cloneNode())
+ caption.append(name);figure.append(icon,caption);document.querySelector('section').append(figure)
+}
+document.querySelector('button').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('light'))
+</script>
+</html>

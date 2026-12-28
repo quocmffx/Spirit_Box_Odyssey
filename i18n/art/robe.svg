@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="rb-gold" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFF7DE"/>
+      <stop offset="28%" stop-color="#EBD092"/>
+      <stop offset="68%" stop-color="#C3964B"/>
+      <stop offset="100%" stop-color="#724E1D"/>
+    </linearGradient>
+    <linearGradient id="rb-gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7B56E"/>
+      <stop offset="60%" stop-color="#8F662B"/>
+      <stop offset="100%" stop-color="#452D10"/>
+    </linearGradient>
+    <linearGradient id="rb-jade-body" x1="18%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#4EE3B3"/>
+      <stop offset="32%" stop-color="#1F9977"/>
+      <stop offset="72%" stop-color="#0E4E43"/>
+      <stop offset="100%" stop-color="#072123"/>
+    </linearGradient>
+    <linearGradient id="rb-sleeve-l" x1="10%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#76F4CA"/>
+      <stop offset="35%" stop-color="#22A47E"/>
+      <stop offset="80%" stop-color="#0E4C42"/>
+      <stop offset="100%" stop-color="#072022"/>
+    </linearGradient>
+    <linearGradient id="rb-sleeve-r" x1="15%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#35BA92"/>
+      <stop offset="45%" stop-color="#136957"/>
+      <stop offset="100%" stop-color="#061C1E"/>
+    </linearGradient>
+    <linearGradient id="rb-skirt" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#1B8568"/>
+      <stop offset="55%" stop-color="#0E4B41"/>
+      <stop offset="100%" stop-color="#071F22"/>
+    </linearGradient>
+    <linearGradient id="rb-mint" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#EEFFF9"/>
+      <stop offset="40%" stop-color="#7DF9CF"/>
+      <stop offset="85%" stop-color="#1BA17B"/>
+      <stop offset="100%" stop-color="#093B33"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black outer silhouette backing -->
+  <path d="M36 14 L48 21 L60 14 L73 20 L86 45 L79 60 L66 54 L69 83 L48 86 L27 83 L30 54 L17 60 L10 45 L23 20 Z" fill="#061316" stroke="#061316" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Deep blue-black sleeve underside openings (3D volume) -->
+  <path d="M17 59 L31 53 L29 44 L13 48 Z" fill="#061619"/>
+  <path d="M79 59 L65 53 L67 44 L83 48 Z" fill="#061619"/>
+
+  <!-- Wide flowing left sleeve -->
+  <path d="M36 15 L23 20 L10.5 45 L17 58.5 L31 51 L33 34 Z" fill="url(#rb-sleeve-l)" stroke="#07191C" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- Wide flowing right sleeve -->
+  <path d="M60 15 L73 20 L85.5 45 L79 58.5 L65 51 L63 34 Z" fill="url(#rb-sleeve-r)" stroke="#07191C" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Inner jade-mint sleeve cuff lining flashes -->
+  <path d="M11.5 45 L17.5 57.2 L21.8 55 L16 43.2 Z" fill="url(#rb-mint)"/>
+  <path d="M84.5 45 L78.5 57.2 L74.2 55 L80 43.2 Z" fill="#2BB98E"/>
+
+  <!-- Champagne gold cloisonne cuff trims -->
+  <path d="M15.8 42.8 L22 55.2" fill="none" stroke="url(#rb-gold)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M80.2 42.8 L74 55.2" fill="none" stroke="url(#rb-gold)" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Lower flowing skirt panels -->
+  <path d="M31 53 L65 53 L69 82.5 L48 85.5 L27 82.5 Z" fill="url(#rb-skirt)" stroke="#07191C" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- Skirt pleat lighting -->
+  <path d="M32 54 L42 54 L39 83 L28.5 81.5 Z" fill="#249D7A" opacity="0.55"/>
+  <path d="M54 54 L64 54 L67.5 81.5 L57 83 Z" fill="#071C1E" opacity="0.55"/>
+  <!-- Bottom gold cloisonne hem border -->
+  <path d="M27.5 79.5 L48 82.5 L68.5 79.5" fill="none" stroke="url(#rb-gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Upper chest & torso body -->
+  <path d="M36 14.5 L48 26 L60 14.5 L66 34 L65 53 L31 53 L30 34 Z" fill="url(#rb-jade-body)"/>
+
+  <!-- Inner neckline shadow + bright mint under-tunic peek -->
+  <polygon points="39,16 48,30 57,16 48,20.5" fill="#071A1D"/>
+  <polygon points="41.5,18.5 48,28 54.5,18.5 48,21.5" fill="url(#rb-mint)"/>
+
+  <!-- Sculpted Daoist cloud-shoulder collar (van kien) -->
+  <path d="M24 21 C29 25 34 27 39 27 L34 35 C29 33 24 29 21 25 Z" fill="#104940" stroke="url(#rb-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M72 21 C67 25 62 27 57 27 L62 35 C67 33 72 29 75 25 Z" fill="#0B3632" stroke="url(#rb-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Overlapping Daoist Y-Collar (Giao linh) in champagne gold cloisonne -->
+  <path d="M59.5 14.8 L41 44 L45.5 47.5 L63 19.5 Z" fill="#0D433A" stroke="url(#rb-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M36.5 14.8 L56.5 48.5 L50.8 50.5 L33 19.5 Z" fill="#146252" stroke="url(#rb-gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Crisp collar specular highlight -->
+  <path d="M36.5 16.5 L53 45.5" fill="none" stroke="#FFF8E2" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Central hanging sash ribbon (Te tat) -->
+  <path d="M41.5 55 L54.5 55 L56.5 76.5 L48 82.5 L39.5 76.5 Z" fill="#0E4A40" stroke="url(#rb-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M44.5 58 L51.5 58 L52.5 74 L48 77.8 L43.5 74 Z" fill="#1D8F6E" opacity="0.75"/>
+  <!-- Geometric cloud diamond motif on sash -->
+  <polygon points="48,63 51.5,68 48,73 44.5,68" fill="url(#rb-mint)" stroke="url(#rb-gold)" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Champagne gold waist belt -->
+  <rect x="29.5" y="49" width="37" height="7.5" rx="2.5" fill="url(#rb-gold)" stroke="#061417" stroke-width="1.8"/>
+  <line x1="32" y1="51.2" x2="64" y2="51.2" stroke="#FFF9E5" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+  <rect x="33" y="50.8" width="8" height="4" rx="1" fill="#0A2B2A" stroke="#7A5622" stroke-width="0.9"/>
+  <rect x="55" y="50.8" width="8" height="4" rx="1" fill="#0A2B2A" stroke="#7A5622" stroke-width="0.9"/>
+
+  <!-- Center Jade-Mint Belt Buckle Gem -->
+  <polygon points="48,46.5 54,52.8 48,59 42,52.8" fill="url(#rb-mint)" stroke="url(#rb-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="48,49.2 50.8,52.2 48,55.2 45.2,52.2" fill="#F0FFFA" opacity="0.9"/>
+
+  <!-- Outer champagne gold cloisonne outline on shoulders & silhouette accents -->
+  <path d="M36 14.5 L23 20 L10.5 45 L17 58.5 L30.5 52 L27 82.5 L48 85.5 L69 82.5 L65.5 52 L79 58.5 L85.5 45 L73 20 L60 14.5" fill="none" stroke="url(#rb-gold)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Subtle shoulder jade-mint specular highlight -->
+  <path d="M23.8 21.8 L13.5 42.5" fill="none" stroke="#B6FFE6" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+</svg>

@@ -35,6 +35,8 @@ for (const f of ['index.html', 'login.html', 'local/index.html', 'local/login.ht
   writeFileSync(path.join(SRV, f), translateHtml(read(path.join(SRV, f)), dict, f));
 }
 
+cpSync(path.join(ROOT, 'i18n/art'), path.join(SRV, 'assets/linhhap'), { recursive: true });
+
 // Bản một người, cùng bố cục với scripts/pack-local.mjs
 mkdirSync(path.join(OUT, 'local/vendor'), { recursive: true });
 for (const f of ['game.js', 'styles.css', 'theme-boot.js', 'favicon.svg', 'favicon.png', 'cover.png', 'cover.svg', 'LICENSE', 'assets',

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="sc-gold" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFF8E0"/>
+      <stop offset="30%" stop-color="#ECD194"/>
+      <stop offset="70%" stop-color="#C2954B"/>
+      <stop offset="100%" stop-color="#6F4A1C"/>
+    </linearGradient>
+    <linearGradient id="sc-gold-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E2"/>
+      <stop offset="35%" stop-color="#E6C782"/>
+      <stop offset="78%" stop-color="#A67936"/>
+      <stop offset="100%" stop-color="#593A14"/>
+    </linearGradient>
+    <linearGradient id="sc-roller" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5CEBBC"/>
+      <stop offset="28%" stop-color="#1D9574"/>
+      <stop offset="68%" stop-color="#0B3F38"/>
+      <stop offset="100%" stop-color="#06171A"/>
+    </linearGradient>
+    <linearGradient id="sc-paper" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#9BEED1"/>
+      <stop offset="18%" stop-color="#E6FFF6"/>
+      <stop offset="55%" stop-color="#C2F7E4"/>
+      <stop offset="85%" stop-color="#6DD5B4"/>
+      <stop offset="100%" stop-color="#228C6F"/>
+    </linearGradient>
+    <linearGradient id="sc-border-jade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B8267"/>
+      <stop offset="60%" stop-color="#0C413A"/>
+      <stop offset="100%" stop-color="#061B1E"/>
+    </linearGradient>
+    <linearGradient id="sc-mint-gem" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#7CF9CF"/>
+      <stop offset="82%" stop-color="#199B75"/>
+      <stop offset="100%" stop-color="#07312B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black silhouette backing -->
+  <g fill="#061316" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="20" y="21" width="56" height="54" rx="2" stroke-width="6"/>
+    <rect x="10" y="15" width="76" height="12" rx="4" stroke-width="6"/>
+    <rect x="10" y="69" width="76" height="12" rx="4" stroke-width="6"/>
+  </g>
+
+  <!-- Unfurled Scroll Panel (outer jade brocade backing) -->
+  <rect x="20" y="23" width="56" height="50" fill="url(#sc-border-jade)" stroke="url(#sc-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Luminous Pale-Jade Silk Inner Sheet -->
+  <rect x="26" y="25" width="44" height="46" fill="url(#sc-paper)" stroke="url(#sc-gold)" stroke-width="1.6"/>
+
+  <!-- Cylindrical 3D cast shadows directly under top roller and above bottom roller -->
+  <rect x="20.5" y="25.5" width="55" height="6.5" fill="#071E21" opacity="0.52"/>
+  <rect x="20.5" y="65" width="55" height="5.5" fill="#071E21" opacity="0.48"/>
+
+  <!-- Purely Geometric Cultivation Array Diagram (NO text / NO characters) -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Subtle geometric corner brackets inside sheet -->
+    <path d="M29.5 34 L29.5 30.5 L33 30.5" stroke="#187860" stroke-width="1.5"/>
+    <path d="M66.5 34 L66.5 30.5 L63 30.5" stroke="#187860" stroke-width="1.5"/>
+    <path d="M29.5 62 L29.5 65.5 L33 65.5" stroke="#187860" stroke-width="1.5"/>
+    <path d="M66.5 62 L66.5 65.5 L63 65.5" stroke="#187860" stroke-width="1.5"/>
+
+    <!-- Outer mystic array circle -->
+    <circle cx="48" cy="48" r="14.5" fill="#0B3B35" stroke="url(#sc-gold)" stroke-width="2.2"/>
+    <circle cx="48" cy="48" r="11" stroke="#5FE8BC" stroke-width="1.1" opacity="0.75"/>
+
+    <!-- Geometric Octagram (two overlaid squares) -->
+    <rect x="40.2" y="40.2" width="15.6" height="15.6" stroke="url(#sc-gold)" stroke-width="1.6"/>
+    <polygon points="48,37 59,48 48,59 37,48" stroke="url(#sc-gold)" stroke-width="1.6"/>
+
+    <!-- Cardinal gold compass nodes -->
+    <circle cx="48" cy="33.5" r="1.7" fill="#FFF4D2" stroke="#061417" stroke-width="0.8"/>
+    <circle cx="48" cy="62.5" r="1.7" fill="#FFF4D2" stroke="#061417" stroke-width="0.8"/>
+    <circle cx="33.5" cy="48" r="1.7" fill="#FFF4D2" stroke="#061417" stroke-width="0.8"/>
+    <circle cx="62.5" cy="48" r="1.7" fill="#FFF4D2" stroke="#061417" stroke-width="0.8"/>
+  </g>
+
+  <!-- Central Luminous Jade-Mint Spirit Core -->
+  <polygon points="48,42.5 53.5,48 48,53.5 42.5,48" fill="url(#sc-mint-gem)" stroke="url(#sc-gold)" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="2" fill="#FFFFFF"/>
+
+  <!-- Top Scroll Roller Cylinder -->
+  <!-- Gold finial caps -->
+  <rect x="10" y="16.5" width="9" height="9" rx="2.5" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.6"/>
+  <rect x="77" y="16.5" width="9" height="9" rx="2.5" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.6"/>
+  <!-- Jade rolled body -->
+  <rect x="17" y="14.5" width="62" height="13" rx="3.5" fill="url(#sc-roller)" stroke="url(#sc-gold)" stroke-width="2"/>
+  <!-- Gold decorative rings on top roller -->
+  <rect x="22" y="14.5" width="4.5" height="13" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.2"/>
+  <rect x="69.5" y="14.5" width="4.5" height="13" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.2"/>
+  <!-- Specular highlight along top roller -->
+  <line x1="29" y1="17.8" x2="67" y2="17.8" stroke="#C4FFEC" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Bottom Scroll Roller Cylinder -->
+  <!-- Gold finial caps -->
+  <rect x="10" y="70.5" width="9" height="9" rx="2.5" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.6"/>
+  <rect x="77" y="70.5" width="9" height="9" rx="2.5" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.6"/>
+  <!-- Jade rolled body -->
+  <rect x="17" y="68.5" width="62" height="13" rx="3.5" fill="url(#sc-roller)" stroke="url(#sc-gold)" stroke-width="2"/>
+  <!-- Gold decorative rings on bottom roller -->
+  <rect x="22" y="68.5" width="4.5" height="13" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.2"/>
+  <rect x="69.5" y="68.5" width="4.5" height="13" fill="url(#sc-gold-v)" stroke="#061417" stroke-width="1.2"/>
+  <!-- Specular highlight along bottom roller -->
+  <line x1="29" y1="71.8" x2="67" y2="71.8" stroke="#A8FFE2" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Center champagne gold clasp diamond on bottom roller -->
+  <polygon points="48,70.8 52.5,75 48,79.2 43.5,75" fill="url(#sc-gold)" stroke="#061417" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="48" cy="75" r="1.5" fill="#B5FFE7"/>
+</svg>

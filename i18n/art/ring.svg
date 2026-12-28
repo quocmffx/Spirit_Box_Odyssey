@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="rg-gold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF8E0"/>
+      <stop offset="28%" stop-color="#ECD194"/>
+      <stop offset="68%" stop-color="#C4974C"/>
+      <stop offset="100%" stop-color="#6F4B1C"/>
+    </linearGradient>
+    <linearGradient id="rg-gold-inner" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4A3213"/>
+      <stop offset="48%" stop-color="#9B7132"/>
+      <stop offset="100%" stop-color="#E2C37E"/>
+    </linearGradient>
+    <linearGradient id="rg-gold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6"/>
+      <stop offset="50%" stop-color="#D7B166"/>
+      <stop offset="100%" stop-color="#7B5521"/>
+    </linearGradient>
+    <linearGradient id="rg-jade-inlay" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#4BE2B1"/>
+      <stop offset="50%" stop-color="#157F63"/>
+      <stop offset="100%" stop-color="#072826"/>
+    </linearGradient>
+    <linearGradient id="rg-gem-main" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#EEFFF9"/>
+      <stop offset="28%" stop-color="#78F9CE"/>
+      <stop offset="65%" stop-color="#1DA67F"/>
+      <stop offset="100%" stop-color="#083832"/>
+    </linearGradient>
+    <linearGradient id="rg-gem-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#A6FFE2"/>
+      <stop offset="100%" stop-color="#3BD8A7"/>
+    </linearGradient>
+    <linearGradient id="rg-gem-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#167D64"/>
+      <stop offset="100%" stop-color="#061E20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black silhouette backing (hollow ring + crown gem) -->
+  <g fill="none" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 25 C67 25 80 39 80 56 C80 73 66 85 48 85 C30 85 16 73 16 56 C16 39 29 25 48 25 Z" stroke-width="12"/>
+    <polygon points="48,11 63,18 66,30 57,41 39,41 30,30 33,18" fill="#061316" stroke-width="6"/>
+  </g>
+
+  <!-- Inner back-band arch (deep recessed 3D metallic curve) -->
+  <path d="M48 31 C62 31 73 41 73 55 C73 69 62 79 48 79 C34 79 23 69 23 55 C23 41 34 31 48 31 Z M48 41 C39.5 41 32.5 47.5 32.5 55.5 C32.5 63.5 39.5 70 48 70 C56.5 70 63.5 63.5 63.5 55.5 C63.5 47.5 56.5 41 48 41 Z" fill="url(#rg-gold-inner)" fill-rule="evenodd"/>
+
+  <!-- Deep blue-black shadow lining inside the ring aperture -->
+  <ellipse cx="48" cy="56" rx="16.5" ry="15" fill="none" stroke="#061417" stroke-width="2.6"/>
+
+  <!-- Front sculpted champagne gold cloisonne ring body -->
+  <path d="M29 31 C19.5 37.5 15.5 46.5 15.5 56.5 C15.5 73 30 85.5 48 85.5 C66 85.5 80.5 73 80.5 56.5 C80.5 46.5 76.5 37.5 67 31 L62 39.5 C67.5 43.8 70.5 49.5 70.5 56 C70.5 67.2 60.5 75.5 48 75.5 C35.5 75.5 25.5 67.2 25.5 56 C25.5 49.5 28.5 43.8 34 39.5 Z" fill="url(#rg-gold)" stroke="#061417" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Jade cloisonne inlaid enamel shoulder panels -->
+  <path d="M28.5 36.5 C23.2 41.2 20 47.5 19.8 54.5 L24.8 54.5 C25 49 27.5 44 31.8 40.2 Z" fill="url(#rg-jade-inlay)" stroke="#07191C" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M67.5 36.5 C72.8 41.2 76 47.5 76.2 54.5 L71.2 54.5 C71 49 68.5 44 64.2 40.2 Z" fill="url(#rg-jade-inlay)" stroke="#07191C" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Bottom center jade cloisonne accent inset -->
+  <path d="M39 78.2 C42 79.3 45 79.8 48 79.8 C51 79.8 54 79.3 57 78.2 L55.5 82.4 C53 83.2 50.5 83.6 48 83.6 C45.5 83.6 43 83.2 40.5 82.4 Z" fill="url(#rg-jade-inlay)" stroke="#07191C" stroke-width="1.1"/>
+
+  <!-- Engraved champagne gold cloisonne wire ridges on band -->
+  <path d="M22.5 64 C26.5 74.5 36.5 81 48 81 C59.5 81 69.5 74.5 73.5 64" fill="none" stroke="url(#rg-gold-rim)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M18.5 52 C19.5 44 23.5 38 29.5 33.5" fill="none" stroke="#FFF9E6" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
+  <path d="M31 74.5 C36 78.2 42 80 48 80" fill="none" stroke="#FFF6DB" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Ornate Crown Bezel Seat -->
+  <polygon points="48,12 63.5,18.5 66.5,30.5 57.5,41 38.5,41 29.5,30.5 32.5,18.5" fill="url(#rg-gold)" stroke="#061417" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Deep blue-black recess behind gem -->
+  <polygon points="48,15.5 60,20.8 62.5,30 55.2,38 40.8,38 33.5,30 36,20.8" fill="#071B1E"/>
+
+  <!-- Faceted Luminous Jade-Mint Centerpiece Gem -->
+  <!-- Base body -->
+  <polygon points="48,16.5 59.2,21.5 61.2,30 54.5,37.2 41.5,37.2 34.8,30 36.8,21.5" fill="url(#rg-gem-main)"/>
+  <!-- Upper-left bright bevel facet -->
+  <polygon points="48,16.5 36.8,21.5 41.8,25.2 48,21.8" fill="url(#rg-gem-top)"/>
+  <!-- Left bevel facet -->
+  <polygon points="36.8,21.5 34.8,30 41.8,31.5 41.8,25.2" fill="#63F0C2"/>
+  <!-- Right lower shaded pavilion facet -->
+  <polygon points="59.2,21.5 61.2,30 54.5,37.2 54.2,31.5 54.2,25.2" fill="url(#rg-gem-shade)"/>
+  <polygon points="41.5,37.2 54.5,37.2 54.2,31.5 41.8,31.5" fill="#0A3B34"/>
+  <!-- Center luminous octagonal table -->
+  <polygon points="48,21.8 54.2,25.2 54.2,31.5 48,34 41.8,31.5 41.8,25.2" fill="url(#rg-gem-main)" stroke="#B5FFE7" stroke-width="1" stroke-linejoin="round"/>
+  <!-- Crisp table specular highlight -->
+  <polygon points="48,22.8 43,25.5 43,29 48,26.8 52.5,25.5" fill="#EEFFF9" opacity="0.82"/>
+
+  <!-- Four sculpted champagne gold cloisonne prongs gripping the gem -->
+  <g fill="url(#rg-gold)" stroke="#061417" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M32 18 L39.5 22 L37 25.5 L30.5 22 Z"/>
+    <path d="M64 18 L56.5 22 L59 25.5 L65.5 22 Z"/>
+    <path d="M35.5 39 L41.5 34.5 L44 37.5 L39 42 Z"/>
+    <path d="M60.5 39 L54.5 34.5 L52 37.5 L57 42 Z"/>
+  </g>
+
+  <!-- Crisp 4-point jade-mint spirit star glint -->
+  <path d="M38 15 L39.5 19 L43.5 20.5 L39.5 22 L38 26 L36.5 22 L32.5 20.5 L36.5 19 Z" fill="#F2FFFA"/>
+</svg>

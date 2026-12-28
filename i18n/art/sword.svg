@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="sw-gold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF7DE"/>
+      <stop offset="28%" stop-color="#EBD092"/>
+      <stop offset="65%" stop-color="#C69A4F"/>
+      <stop offset="100%" stop-color="#76511F"/>
+    </linearGradient>
+    <linearGradient id="sw-gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC07A"/>
+      <stop offset="55%" stop-color="#9B7030"/>
+      <stop offset="100%" stop-color="#4A3111"/>
+    </linearGradient>
+    <linearGradient id="sw-blade-lit" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#1A9270"/>
+      <stop offset="42%" stop-color="#4AE5B4"/>
+      <stop offset="78%" stop-color="#A6FFE1"/>
+      <stop offset="100%" stop-color="#EEFFF9"/>
+    </linearGradient>
+    <linearGradient id="sw-blade-shade" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#071B1E"/>
+      <stop offset="40%" stop-color="#0D433B"/>
+      <stop offset="78%" stop-color="#1A7D65"/>
+      <stop offset="100%" stop-color="#40B995"/>
+    </linearGradient>
+    <linearGradient id="sw-hilt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E7B64"/>
+      <stop offset="55%" stop-color="#0B3632"/>
+      <stop offset="100%" stop-color="#061619"/>
+    </linearGradient>
+    <linearGradient id="sw-gem" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#ECFFF8"/>
+      <stop offset="35%" stop-color="#7BF8CE"/>
+      <stop offset="75%" stop-color="#1CA27C"/>
+      <stop offset="100%" stop-color="#083831"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black cloisonne silhouette backing -->
+  <g fill="#061316" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M84 12 L75 31 L43 63 L33 53 L65 21 Z" stroke-width="6"/>
+    <path d="M23 43 C27 40 33 43 37 49 L47 59 C53 63 56 69 53 73 C49 77 43 72 39 67 L29 57 C24 53 19 47 23 43 Z" stroke-width="6"/>
+    <path d="M35 61 L23 73 L23 73 L17 79" stroke-width="11"/>
+    <circle cx="17" cy="79" r="7.5" stroke-width="5"/>
+  </g>
+
+  <!-- Subtle deep under-shadow offset -->
+  <path d="M83 14 L75 31 L44 62 L39 57 L79 17 Z" fill="#07191D" opacity="0.7"/>
+
+  <!-- Jade bamboo-segmented blade: upper sunlit facet -->
+  <path d="M83.5 12.5 L64.5 21.5 L34.5 51.5 L39 56 L83.5 12.5 Z" fill="url(#sw-blade-lit)"/>
+
+  <!-- Jade bamboo-segmented blade: lower shaded facet -->
+  <path d="M83.5 12.5 L74.5 31.5 L44.5 61.5 L39 56 L83.5 12.5 Z" fill="url(#sw-blade-shade)"/>
+
+  <!-- Crisp mint specular slice near tip -->
+  <path d="M81 15 L66 23.5 L57 32.5 L60.5 34.5 L81 15 Z" fill="#D8FFF1" opacity="0.85"/>
+
+  <!-- Bamboo node segments (chiseled jade + champagne gold cloisonne joints) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Node 1 (lower) -->
+    <path d="M44.5 41.5 Q49 45.5 54.5 51.5" stroke="#071E20" stroke-width="4.2"/>
+    <path d="M44.5 41.5 Q49 45.5 54.5 51.5" stroke="url(#sw-gold)" stroke-width="2.2"/>
+    <path d="M46.5 39.5 Q50.5 43.2 55.8 48.8" stroke="#9BFFE0" stroke-width="1.1" opacity="0.85"/>
+    <!-- Node 2 (mid) -->
+    <path d="M55.5 30.5 Q59.8 34.5 65.5 40.5" stroke="#071E20" stroke-width="4.2"/>
+    <path d="M55.5 30.5 Q59.8 34.5 65.5 40.5" stroke="url(#sw-gold)" stroke-width="2.2"/>
+    <path d="M57.5 28.5 Q61.2 32.2 66.8 37.8" stroke="#A6FFE3" stroke-width="1.1" opacity="0.9"/>
+    <!-- Node 3 (upper) -->
+    <path d="M66.2 20.2 Q70 23.8 74.8 28.8" stroke="#071E20" stroke-width="3.6"/>
+    <path d="M66.2 20.2 Q70 23.8 74.8 28.8" stroke="url(#sw-gold)" stroke-width="1.9"/>
+  </g>
+
+  <!-- Central blade spine & champagne gold cloisonne outer rim -->
+  <path d="M83.5 12.5 L64.5 21.5 L34.5 51.5 L44.5 61.5 L74.5 31.5 Z" fill="none" stroke="url(#sw-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M81.5 14.5 L41 55" fill="none" stroke="#E8FFF6" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M79 17 L41 55" fill="none" stroke="url(#sw-gold)" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Hilt grip -->
+  <path d="M32 58 L38 64 L25 77 L19 71 Z" fill="url(#sw-hilt)" stroke="#07181B" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Champagne gold hilt wrap bands -->
+  <g stroke="url(#sw-gold)" stroke-width="2.1" stroke-linecap="round">
+    <line x1="29.5" y1="60.5" x2="35.5" y2="66.5"/>
+    <line x1="25.5" y1="64.5" x2="31.5" y2="70.5"/>
+    <line x1="21.5" y1="68.5" x2="27.5" y2="74.5"/>
+  </g>
+  <!-- Hilt outer rim -->
+  <path d="M32 58 L38 64 L25 77 L19 71 Z" fill="none" stroke="url(#sw-gold-dark)" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Sculpted Pommel Ring -->
+  <circle cx="17.5" cy="78.5" r="7" fill="url(#sw-gold)" stroke="#061417" stroke-width="1.6"/>
+  <circle cx="17.5" cy="78.5" r="3.4" fill="#071B1E" stroke="url(#sw-gold-dark)" stroke-width="1.2"/>
+  <circle cx="15.4" cy="76.4" r="1.4" fill="#FFF7DE" opacity="0.9"/>
+  <!-- Jade tassel bead at pommel base -->
+  <path d="M12.5 83.5 L8.5 87.5 L12.5 88.2 L15 85.2 Z" fill="url(#sw-gem)" stroke="#061316" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Ornate Champagne Gold Cloud-Scroll Crossguard -->
+  <path d="M22.5 43 C26 39.5 32.5 42.5 37 49 L47 59 C53.5 63.5 56.5 70 53 73.5 C49.5 77 43 72.5 38.5 67 L29 57.5 C23.5 53 19 46.5 22.5 43 Z" fill="url(#sw-gold)" stroke="#061417" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Dark cloisonne recesses inside crossguard wings -->
+  <path d="M25.2 45.8 C27.2 44.3 30.8 46.2 33.4 49.4 L30.2 52.6 C27 50 24 47.4 25.2 45.8 Z" fill="#0A2B2B" stroke="#855E27" stroke-width="1"/>
+  <path d="M50.2 70.8 C51.7 68.8 49.8 65.2 46.6 62.6 L43.4 65.8 C46 69 48.6 72 50.2 70.8 Z" fill="#0A2B2B" stroke="#855E27" stroke-width="1"/>
+  <!-- Gold specular edge along crossguard -->
+  <path d="M24 44 C28 42.5 33 46.5 37 51 L45 59" fill="none" stroke="#FFF9E6" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Central inlaid jade-mint diamond gem on crossguard -->
+  <polygon points="39.5,50.5 45.5,56.5 39.5,62.5 33.5,56.5" fill="url(#sw-gem)" stroke="url(#sw-gold)" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="39.5,52.8 42.2,55.5 39.5,58.2 36.8,55.5" fill="#E8FFF7" opacity="0.85"/>
+
+  <!-- Crisp geometric spirit glint accents -->
+  <path d="M68 11 L69.4 14.6 L73 16 L69.4 17.4 L68 21 L66.6 17.4 L63 16 L66.6 14.6 Z" fill="#C9FFED"/>
+  <polygon points="84,27 86.2,29.2 84,31.4 81.8,29.2" fill="#EED394"/>
+</svg>

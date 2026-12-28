@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="sh-purp-lit" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FBEBFF"/>
+      <stop offset="30%" stop-color="#DC8CFF"/>
+      <stop offset="72%" stop-color="#9A43E6"/>
+      <stop offset="100%" stop-color="#531999"/>
+    </linearGradient>
+    <linearGradient id="sh-purp-mid" x1="20%" y1="5%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#CC75FF"/>
+      <stop offset="45%" stop-color="#7B2CCB"/>
+      <stop offset="85%" stop-color="#3F127A"/>
+      <stop offset="100%" stop-color="#190836"/>
+    </linearGradient>
+    <linearGradient id="sh-purp-dark" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#5B1D9E"/>
+      <stop offset="55%" stop-color="#290B54"/>
+      <stop offset="100%" stop-color="#0B071C"/>
+    </linearGradient>
+    <linearGradient id="sh-gold" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFF7DE"/>
+      <stop offset="30%" stop-color="#EBD092"/>
+      <stop offset="70%" stop-color="#C2954B"/>
+      <stop offset="100%" stop-color="#6F4A1C"/>
+    </linearGradient>
+    <linearGradient id="sh-mint" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#EEFFF9"/>
+      <stop offset="40%" stop-color="#7CF9CF"/>
+      <stop offset="85%" stop-color="#1BA27B"/>
+      <stop offset="100%" stop-color="#07312B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black silhouette backing -->
+  <g fill="#061316" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="71,12 79,34 65,67 34,84 21,79 25,52 36,42 33,28 53,19" stroke-width="6.5"/>
+    <polygon points="18,32 25,36 20,44 14,39" stroke-width="4.5"/>
+    <polygon points="79,61 84,68 76,73 73,66" stroke-width="4.5"/>
+  </g>
+
+  <!-- Main Fractured Amethyst Shard Facets -->
+  <g stroke-linejoin="round">
+    <!-- Top sharp lit crown facet -->
+    <polygon points="71,12.5 53,19.5 56,33.5 67,29" fill="url(#sh-purp-lit)"/>
+    <!-- Upper-left fractured step facet (brightest specular) -->
+    <polygon points="53,19.5 33.5,28.5 36.5,42 56,33.5" fill="#F2C8FF"/>
+    <polygon points="53,19.5 34.5,29 37,39 54,32" fill="url(#sh-purp-lit)"/>
+
+    <!-- Mid-left bright cleavage plane -->
+    <polygon points="36.5,42 25.5,52.5 21.5,78.5 37,65 44,48" fill="url(#sh-purp-lit)"/>
+    <!-- Central heart facet -->
+    <polygon points="56,33.5 44,48 37,65 56,57.5 67,29" fill="url(#sh-purp-mid)"/>
+    <!-- Right upper dark facet -->
+    <polygon points="71,12.5 78.5,34 64.5,66.5 56,57.5 67,29" fill="url(#sh-purp-dark)"/>
+    <!-- Bottom deep shadow facet -->
+    <polygon points="21.5,78.5 34,83.5 64.5,66.5 56,57.5 37,65" fill="url(#sh-purp-dark)"/>
+
+    <!-- Crisp top-left lilac-white edge highlight -->
+    <polygon points="70,14 54,20.5 56.5,27 68,21.5" fill="#FFF4FF" opacity="0.82"/>
+    <polygon points="36.5,43.5 27.5,52.5 24,72 34.5,63" fill="#F6D8FF" opacity="0.5"/>
+  </g>
+
+  <!-- Champagne Gold Cloisonne Kintsugi Energy Veins across Fracture Planes -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53.5 20.5 L56 33.5 L44 48 L37 65 L22.5 77.5" stroke="#180730" stroke-width="3.4"/>
+    <path d="M53.5 20.5 L56 33.5 L44 48 L37 65 L22.5 77.5" stroke="url(#sh-gold)" stroke-width="1.9"/>
+    <path d="M56 33.5 L67 29 L77.5 34" stroke="url(#sh-gold)" stroke-width="1.7"/>
+    <path d="M44 48 L56 57.5 L64 66" stroke="url(#sh-gold)" stroke-width="1.6"/>
+  </g>
+
+  <!-- Champagne Gold Cloisonne Relic Edge-Clasp Brackets (binding the shard) -->
+  <path d="M50 17 L71.5 12 L79.5 34.5 L72.5 38 L74 33 L68.5 18 L52.5 22.5 Z" fill="url(#sh-gold)" stroke="#061417" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M21 79 L34.5 84 L51 74.5 L46.5 70 L34 77.5 L26.5 74.8 L28.2 63 L23 65.5 Z" fill="url(#sh-gold)" stroke="#061417" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Outer champagne gold thin cloisonne contour -->
+  <polygon points="71,12.5 78.5,34 64.5,66.5 34,83.5 21.5,78.5 25.5,52.5 36.5,42 33.5,28.5 53,19.5" fill="none" stroke="url(#sh-gold)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Luminous Jade-Mint Spirit Core Gem inlaid at the central fracture nexus -->
+  <polygon points="48,39.5 55.5,48.5 47,57 40.5,48" fill="url(#sh-mint)" stroke="url(#sh-gold)" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="48,43 51.5,48 47.5,52.5 44,48" fill="#F0FFFA" opacity="0.9"/>
+
+  <!-- Floating micro-splinters (dynamic fractured silhouette) -->
+  <polygon points="18,32.5 24.5,36 20,43.5 14.5,39" fill="url(#sh-purp-lit)" stroke="url(#sh-gold)" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="78.8,61.5 83.5,68 76,72.5 73.5,66" fill="url(#sh-purp-mid)" stroke="url(#sh-gold)" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Crisp 4-point mint-lavender spirit spark -->
+  <path d="M27 17 L28.4 20.6 L32 22 L28.4 23.4 L27 27 L25.6 23.4 L22 22 L25.6 20.6 Z" fill="#C9FFED"/>
+</svg>

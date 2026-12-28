@@ -57,3 +57,22 @@ body #lxLocalPanel .lx-status { word-break: normal; overflow-wrap: anywhere; }
 }
 /* Bảng Mở khóa gộp nhiều mục có thể dài hơn màn hình */
 #guideBody { max-height: 58vh; overflow-y: auto; padding-right: 10px; }
+
+/* Hạp bản Việt. Dùng nhịp pop có sẵn, giữ nguyên nút, nhãn và vùng chạm. */
+#boxBtn .box-icon { display: none; }
+#boxBtn::before, #boxBtn::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+#boxBtn::before { background-image: url("assets/linhhap/closed.svg"); }
+#boxBtn::after { background-image: url("assets/linhhap/open.svg"); opacity: 0; }
+#boxBtn.pop::before { opacity: 0; }
+#boxBtn.pop::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #boxBtn.pop { animation: none; }
+  #boxBtn.pop::before { opacity: 1; }
+  #boxBtn.pop::after { opacity: 0; }
+}

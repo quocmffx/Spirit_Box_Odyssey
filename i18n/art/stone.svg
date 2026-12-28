@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="st-gold-lit" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="30%" stop-color="#FFE484"/>
+      <stop offset="70%" stop-color="#E7A52C"/>
+      <stop offset="100%" stop-color="#A65E11"/>
+    </linearGradient>
+    <linearGradient id="st-gold-mid" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFE996"/>
+      <stop offset="40%" stop-color="#F2B22B"/>
+      <stop offset="82%" stop-color="#BD6F14"/>
+      <stop offset="100%" stop-color="#6B3507"/>
+    </linearGradient>
+    <linearGradient id="st-gold-dark" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#C97C18"/>
+      <stop offset="55%" stop-color="#7C3F0A"/>
+      <stop offset="100%" stop-color="#2E1404"/>
+    </linearGradient>
+    <linearGradient id="st-champagne" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFF7DE"/>
+      <stop offset="35%" stop-color="#EBD092"/>
+      <stop offset="72%" stop-color="#C2954B"/>
+      <stop offset="100%" stop-color="#6F4A1C"/>
+    </linearGradient>
+    <linearGradient id="st-jade-base" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#6FF5C9"/>
+      <stop offset="35%" stop-color="#1E9E7A"/>
+      <stop offset="75%" stop-color="#0D4B41"/>
+      <stop offset="100%" stop-color="#061D1F"/>
+    </linearGradient>
+    <linearGradient id="st-jade-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#177860"/>
+      <stop offset="60%" stop-color="#0A3934"/>
+      <stop offset="100%" stop-color="#061619"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue-black silhouette backing -->
+  <g fill="#061316" stroke="#061316" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="48,10 64,28 62,67 34,67 32,28" stroke-width="6.5"/>
+    <polygon points="20,32 34,42 36,68 23,66 15,49" stroke-width="6"/>
+    <polygon points="77,37 82,53 72,68 59,67 62,45" stroke-width="6"/>
+    <path d="M18 62 L32 57 L48 64 L64 57 L78 62 L70 79 L48 86 L26 79 Z" stroke-width="6.5"/>
+  </g>
+
+  <!-- Left Flanking Golden Crystal -->
+  <g stroke-linejoin="round">
+    <!-- Lit left facet -->
+    <polygon points="20,32.5 27.5,43 27.5,65 22.5,64.5 15.5,49" fill="url(#st-gold-lit)"/>
+    <!-- Shaded inner facet -->
+    <polygon points="20,32.5 34.5,42 35.5,65 27.5,65 27.5,43" fill="url(#st-gold-mid)"/>
+    <!-- Crisp highlight edge -->
+    <polygon points="20,32.5 27.5,43 23.2,46.5 16.8,48.5" fill="#FFFBE6" opacity="0.82"/>
+    <polygon points="20,32.5 34.5,42 35.5,65 22.5,64.5 15.5,49" fill="none" stroke="url(#st-champagne)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Right Flanking Golden Crystal -->
+  <g stroke-linejoin="round">
+    <!-- Mid facet -->
+    <polygon points="76.5,37.5 69.5,47.5 67.5,65 60.5,65 62.5,45.5" fill="url(#st-gold-mid)"/>
+    <!-- Dark shaded outer facet -->
+    <polygon points="76.5,37.5 81.5,53 72,66 67.5,65 69.5,47.5" fill="url(#st-gold-dark)"/>
+    <!-- Rim glint -->
+    <polygon points="76.5,37.5 69.5,47.5 63.2,46" fill="#FFE79B" opacity="0.7"/>
+    <polygon points="76.5,37.5 81.5,53 72,66 60.5,65 62.5,45.5" fill="none" stroke="url(#st-champagne)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Central Main Golden Spirit Crystal -->
+  <g stroke-linejoin="round">
+    <!-- Upper-left pyramidal cap (brightest specular) -->
+    <polygon points="48,11 41.5,27 32.5,28.5" fill="#FFFDF2"/>
+    <!-- Upper-center pyramidal cap -->
+    <polygon points="48,11 55.5,27 41.5,27" fill="#FFE687"/>
+    <!-- Upper-right pyramidal cap -->
+    <polygon points="48,11 63.5,28.5 55.5,27" fill="#D58A1E"/>
+
+    <!-- Main left body facet -->
+    <polygon points="32.5,28.5 41.5,27 41.5,66 34.5,66" fill="url(#st-gold-lit)"/>
+    <!-- Main center body facet -->
+    <polygon points="41.5,27 55.5,27 54.5,66 41.5,66" fill="url(#st-gold-mid)"/>
+    <!-- Main right shaded facet -->
+    <polygon points="55.5,27 63.5,28.5 61.5,66 54.5,66" fill="url(#st-gold-dark)"/>
+
+    <!-- Internal geometric crystal refraction lines -->
+    <line x1="41.5" y1="27" x2="41.5" y2="62" stroke="#FFF9DF" stroke-width="1.4" opacity="0.85"/>
+    <line x1="55.5" y1="27" x2="54.5" y2="62" stroke="#6E3809" stroke-width="1.3" opacity="0.75"/>
+    <polygon points="48,34 52,44 48,54 44,44" fill="#FFF9DE" opacity="0.32"/>
+
+    <!-- Champagne gold cloisonne crystal contour -->
+    <polygon points="48,11 63.5,28.5 61.5,66 34.5,66 32.5,28.5" fill="none" stroke="url(#st-champagne)" stroke-width="2.2"/>
+  </g>
+
+  <!-- GreenJade Cloisonne Lotus Cradle Base -->
+  <!-- Left jade lotus wing -->
+  <path d="M19 61.5 C25 57.5 34 60 40 66.5 L42 82 L26 78.5 Z" fill="url(#st-jade-base)" stroke="url(#st-champagne)" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right jade lotus wing -->
+  <path d="M77 61.5 C71 57.5 62 60 56 66.5 L54 82 L70 78.5 Z" fill="url(#st-jade-dark)" stroke="url(#st-champagne)" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Center lotus petal clasp -->
+  <path d="M48 59.5 L59 69 L54 83.5 L48 85.8 L42 83.5 L37 69 Z" fill="url(#st-jade-base)" stroke="url(#st-champagne)" stroke-width="2.3" stroke-linejoin="round"/>
+  <!-- Jade-mint specular facet on left & center petals -->
+  <path d="M48 62.5 L40.5 69.5 L43.5 80.5 L48 82.5 Z" fill="#8DFFE0" opacity="0.45"/>
+  <path d="M22.5 63.2 L35.5 67.8 L34.5 76.5 L27.5 75 Z" fill="#82F9D2" opacity="0.35"/>
+
+  <!-- Champagne gold central collar stud -->
+  <polygon points="48,68 52.2,72.5 48,77 43.8,72.5" fill="url(#st-champagne)" stroke="#07191C" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="48" cy="72.5" r="1.6" fill="#ECFFF8"/>
+
+  <!-- Crisp 4-point golden-mint spirit glint -->
+  <path d="M36 16 L37.6 20.4 L42 22 L37.6 23.6 L36 28 L34.4 23.6 L30 22 L34.4 20.4 Z" fill="#FFFDF0"/>
+  <polygon points="69,24 71.2,26.2 69,28.4 66.8,26.2" fill="#A4FFE2"/>
+</svg>
