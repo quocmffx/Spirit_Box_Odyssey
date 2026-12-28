@@ -345,6 +345,17 @@ export async function flushNow(dbSync) {
 // Câu chỉ đúng với bản nhiều người (tiến độ nằm trên máy chủ): thay trong dist/vi sau khi dịch, dist/vi-server giữ nguyên
 export const MOT_NGUOI = {
   'index.html': [
+    // Ảnh và câu giới thiệu khi gửi link qua Zalo, Facebook. Cần địa chỉ đầy đủ nên ghi thẳng nhà của game
+    ['  <link rel="icon" type="image/svg+xml"', `  <meta name="description" content="Game tu tiên mở hạp: nhặt trang bị, đột phá, phi thăng. Chơi ngay trên trình duyệt, không cần tài khoản.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://linhhap.retrohaven.org/">
+  <meta property="og:title" content="Linh Hạp Kỷ Nguyên">
+  <meta property="og:description" content="Game tu tiên mở hạp: nhặt trang bị, đột phá, phi thăng. Chơi ngay trên trình duyệt, không cần tài khoản.">
+  <meta property="og:image" content="https://linhhap.retrohaven.org/assets/linhhap/chia-se.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/svg+xml"`],
+    ['Bảng “Bản lưu” ở góc dưới bên trái cho phép', 'Nút “Bản lưu” cạnh nút cài đặt ở đầu trang cho phép'],
     ['Tiến độ lưu trên máy chủ · đổi thiết bị, đăng nhập cùng tài khoản là tự khôi phục',
      'Tiến độ lưu trong trình duyệt này · đổi máy thì bấm “Bản lưu” cạnh nút cài đặt để xuất rồi nhập'],
     ['Đặt lại sẽ xóa sạch tiến độ trên máy và trên máy chủ, không thể khôi phục.',
