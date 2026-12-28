@@ -12,6 +12,10 @@ const NAMES = [
 
 export const CODE = {
   'game.js': [
+    // Bỏ ba mục này khi upstream nhận fix/box-exp-level. Offline đã tính hệ số này.
+    ["  function expected() {", "  const expLvMult = () => 1 + 0.05 * state.expLv;\n\n  function expected() {"],
+    ["* (1 + 0.05 * state.expLv) };", "* expLvMult() };"],
+    ["expMult() * (seclActive() ? 0.5 : 1);", "expMult() * (seclActive() ? 0.5 : 1) * expLvMult();"],
     // Hai ô linh thạch luôn vẽ cùng nhịp. Bỏ hai mục này khi upstream đã nhận.
     ["$('stones').textContent = fmt(state.stones);", "paintStones();"],
     [`  function paintResources() {
