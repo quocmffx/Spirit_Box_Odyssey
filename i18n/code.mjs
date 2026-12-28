@@ -79,6 +79,23 @@ export const CODE = {
     // Bản một người: lúc đóng hay tải lại trang phải lưu xong ngay, beacon đọc Blob bất đồng bộ nên không kịp
     ["    if (!cloudOn || !cloudPending) return;\n    try {\n      if (navigator.sendBeacon) {",
      "    if (!cloudOn || !cloudPending) return;\n    if (window.__lxLuuNgay) { if (window.__lxLuuNgay(cloudPending)) cloudPending = null; return; }\n    try {\n      if (navigator.sendBeacon) {"],
+    // Xuất bản sao lưu ngay sau thao tác: lần lưu còn chờ nhịp 5 giây, phải đẩy vào kho trước.
+    // Đặt cạnh các listener đóng trang để chỉ có hook sau khi đã nạp xong bản lưu, không ghi bản trắng đè lên.
+    ["  function persist() {", "  function persist(xuat = false) {"],
+    ["      queueCloud(text); //", "      if (xuat) return text;\n      queueCloud(text); //"],
+    ["    window.addEventListener('beforeunload', () => { save(); cloudFlushNow(); });",
+     `    if (window.__lxLuuNgay) window.__lxDongBo = async (server) => {
+      if (authSignedOut || offlineInFlight || !cloudOn || window.__lxDaXoa) return false;
+      if (!document.hidden) state.lastSeen = Date.now();
+      const text = persist(true);
+      if (!text) return false;
+      const pending = cloudPending;
+      const out = await server.handle('POST', '/api/save/beacon', text);
+      if (out.status !== 200) return false;
+      if (cloudPending === pending) cloudPending = null;
+      return true;
+    };
+    window.addEventListener('beforeunload', () => { save(); cloudFlushNow(); });`],
   ],
   'server/battle.js': NAMES,
   // Tên Việt dài hơn tên Trung, nới trần độ dài
@@ -124,7 +141,21 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
     ["      localStorage.removeItem('lx_local_db_v1');\n", "      globalThis.__lxDaXoa = true;\n      localStorage.removeItem('lx_local_db_v1');\n"],
     // Nhập bản lưu: ghi ngay rồi khóa ghi, không thì lần lưu lúc tải lại đè tiến độ cũ lên bản vừa nhập
     ["import { b64encode, b64decode, flushNow } from './persist.js';", "import { b64encode, b64decode, flushNow, flushSync } from './persist.js';"],
-    ["      await flushNow(db);\n      location.reload();", "      if (!flushSync(db)) await flushNow(db);\n      globalThis.__lxDaXoa = true;\n      location.reload();"],
+    // Ghi không được (hết hạn mức) thì trả kho về như cũ và không tải lại, kẻo tưởng đã nhập
+    ["    $('lxImportDo').onclick = async () => {\n", "    $('lxImportDo').onclick = async () => {\n      const cu = db.exportBytes();\n"],
+    ["      await flushNow(db);\n      location.reload();",
+     "      if (!flushSync(db) && !(await flushNow(db))) {\n        db.importBytes(cu);\n        status.textContent = 'Không ghi được bản nhập vào trình duyệt (có thể hết dung lượng). Tiến độ cũ vẫn giữ nguyên.';\n        return;\n      }\n      globalThis.__lxDaXoa = true;\n      location.reload();"],
+    // Chọn tệp hỏng sau tệp tốt: ẩn nút xác nhận, không để nó còn nhập tệp trước
+    ["    let body = null;\n", "    $('lxImportRow').hidden = true;\n    let body = null;\n"],
+    ["  function backupJson() {", `  async function backupJson() {
+    if (!globalThis.__lxDongBo || !(await globalThis.__lxDongBo(server))) {
+      status.textContent = 'Chưa thể xuất tiến độ mới nhất. Giữ trang này mở, kiểm tra các tab khác và thử lại.';
+      return null;
+    }
+    if (!flushSync(db)) await flushNow(db);`],
+    ["$('lxExportFile').addEventListener('click', () => {", "$('lxExportFile').addEventListener('click', async () => {"],
+    ["    const blob = new Blob([backupJson()]", "    const text = await backupJson();\n    if (!text) return;\n    const blob = new Blob([text]"],
+    ["    const text = backupJson();", "    const text = await backupJson();\n    if (!text) return;"],
   ],
   'local/src/persist.js': [
     // Nén gzip là bất đồng bộ, trang đóng trước khi nén xong thì mất. flushSync ghi thẳng bản chưa nén;
@@ -149,6 +180,9 @@ export async function flushNow(dbSync) {
     ["    localStorage.setItem(KEY, text);", "    if (globalThis.__lxDaXoa) return false;\n    if (lan !== lanGhiNgay) return true;\n    localStorage.setItem(KEY, text);"],
   ],
   'local/src/boot.js': [
+    // Đóng trang: nén gzip không kịp xong, ghi thẳng; không được (hết hạn mức) mới thử bản nén
+    ["window.addEventListener('pagehide', () => { persist.flushNow(server.db); });",
+     "window.addEventListener('pagehide', () => { if (!persist.flushSync(server.db)) persist.flushNow(server.db); });"],
     // Vừa nhập bản lưu hoặc vừa xóa: trang sắp tải lại, bỏ lần lưu cuối của tiến độ cũ kẻo sổ báo "thụt lùi"
     ["  const handle = async (method, url, rawBody) => {\n", "  const handle = async (method, url, rawBody) => {\n    if (g.__lxDaXoa) return new Promise(() => {});\n"],
     // Đặt lại dữ liệu: game tải lại trang ngay sau khi có trả lời, nên phải ghi xong trước khi trả lời

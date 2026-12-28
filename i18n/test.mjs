@@ -13,6 +13,7 @@ for (const [a, b] of EXPECT) { if (!t.includes(a)) throw new Error('test-local.m
 // Windows không import được đường dẫn tuyệt đối dạng D:\...
 t = t.replace(/await import\((join\([^)]*\))\)/, "await import((await import('node:url')).pathToFileURL($1).href)");
 writeFileSync(path.join(SRV, 'scripts/test-vi.mjs'), t);
+await import('./test-luu.mjs');
 let bad = 0;
 for (const f of ['parity-check.mjs', 'test-vi.mjs']) {
   const r = spawnSync(process.execPath, ['scripts/' + f], { cwd: SRV, encoding: 'utf8' });
