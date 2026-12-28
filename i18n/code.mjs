@@ -176,6 +176,61 @@ export const CODE = {
   function renderNow() {
     paintEquipHint();
 `],
+    // Tín hiệu ngắn nhận trang bị hiếm (Địa/Thiên/Tiên phẩm) từ hạp: chỉ báo khi addItem giữ lại, gộp lượt mở hàng loạt, không thêm âm.
+    ["  function openBox(opts) {", `  const hiemCho = [];
+  let hiemTimer, hiemCap = -1;
+
+  // Gộp các hạp cùng nhịp, bỏ món bị thay thế khi túi đầy.
+  function queHiemHap(item) {
+    hiemCho.push(item);
+    if (hiemCho.length === 1) queueMicrotask(flushHiemHap);
+  }
+
+  function flushHiemHap() {
+    const items = hiemCho.splice(0).filter(it => state.bag.includes(it));
+    if (!items.length || document.hidden || document.querySelector('.modal.show')) return;
+    const wrap = document.querySelector('.tab-page.active[data-page="xiu"] .stage .box-wrap');
+    if (!wrap) return;
+    const best = items.reduce((a, b) => a.r > b.r || (a.r === b.r && itemPower(a) >= itemPower(b)) ? a : b);
+    if (best.r <= hiemCap) return;
+    let el = document.getElementById('lhHiemBao');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'lhHiemBao';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      const pham = document.createElement('span');
+      pham.className = 'lh-hiem-pham';
+      const ten = document.createElement('span');
+      ten.className = 'lh-hiem-ten';
+      el.append(pham, ten);
+      wrap.append(el);
+    }
+    el.firstChild.textContent = RARITIES[best.r].name;
+    el.lastChild.textContent = best.name + (items.length > 1 ? ' (+' + (items.length - 1) + ' món hiếm)' : '');
+    wrap.dataset.hiem = String(best.r);
+    el.hidden = false;
+    hiemCap = best.r;
+    clearTimeout(hiemTimer);
+    hiemTimer = setTimeout(() => {
+      el.hidden = true;
+      hiemCap = -1;
+      wrap.removeAttribute('data-hiem');
+    }, best.r >= 5 ? 3000 : 2400);
+  }
+
+  function openBox(opts) {`],
+    [`    if (drop) {
+      state.counts[ri]++;
+      if (ri > state.best) state.best = ri;
+      addItem(item);
+    }`,
+     `    if (drop) {
+      state.counts[ri]++;
+      if (ri > state.best) state.best = ri;
+      const added = addItem(item);
+      if (added && added.kept && ri >= 3) queHiemHap(item);
+    }`],
 
   ],
   'server/battle.js': NAMES,
