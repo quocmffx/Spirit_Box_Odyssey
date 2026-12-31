@@ -12,6 +12,10 @@ const NAMES = [
 
 export const CODE = {
   'game.js': [
+    // Thanh mục cố định trên điện thoại. Đổi mục thì bắt đầu từ đầu trang.
+    ["      if (on && dir) {", "      if (on && dir) {\n        if (matchMedia('(max-width: 740px)').matches) window.scrollTo(0, 0);"],
+    // Hiện cả thời lượng trước khi nhập quan.
+    ["d.name.split(' · ')[0]", "d.name"],
     // Bỏ ba mục này khi upstream nhận fix/box-exp-level. Offline đã tính hệ số này.
     ["  function expected() {", "  const expLvMult = () => 1 + 0.05 * state.expLv;\n\n  function expected() {"],
     ["* (1 + 0.05 * state.expLv) };", "* expLvMult() };"],
@@ -291,8 +295,23 @@ const TU_LATIN = TAT_CA.filter((w) => LATIN.test(w) && (w.length > 3 || w === 's
     ["    $('lxImportDo').onclick = async () => {\n", "    $('lxImportDo').onclick = async () => {\n      const cu = db.exportBytes();\n"],
     ["      await flushNow(db);\n      location.reload();",
      "      if (!flushSync(db) && !(await flushNow(db))) {\n        db.importBytes(cu);\n        status.textContent = 'Không ghi được bản nhập vào trình duyệt (có thể hết dung lượng). Tiến độ cũ vẫn giữ nguyên.';\n        return;\n      }\n      globalThis.__lxDaXoa = true;\n      location.reload();"],
-    // Chọn tệp hỏng sau tệp tốt: ẩn nút xác nhận, không để nó còn nhập tệp trước
-    ["    let body = null;\n", "    $('lxImportRow').hidden = true;\n    let body = null;\n"],
+    // Chỉ cho xác nhận lần chọn mới nhất, kể cả khi đọc tệp lỗi hoặc về muộn.
+    ["    if (!f) return;", `    if (!f) return;
+    const lan = doiBanNhap();
+    $('lxImportFile').value = '';`],
+    ["      acceptImport(await f.text());", `      const text = await f.text();
+      if (lan === lanNhap) acceptImport(text);`],
+    ["    } catch (e) {\n      status.textContent = '读取文件失败", "    } catch (e) {\n      if (lan !== lanNhap) return;\n      status.textContent = '读取文件失败"],
+    ["    $('lxImportFile').value = '';\n  });", "  });"],
+    ["    if ($('lxImportText').value.trim())", "    doiBanNhap();\n    if ($('lxImportText').value.trim())"],
+    ["  function acceptImport(text) {", `  let lanNhap = 0;
+  function doiBanNhap() {
+    $('lxImportRow').hidden = true;
+    $('lxImportDo').onclick = null;
+    status.textContent = '';
+    return ++lanNhap;
+  }
+  function acceptImport(text) {`],
     ["  function backupJson() {", `  async function backupJson() {
     if (!globalThis.__lxDongBo || !(await globalThis.__lxDongBo(server))) {
       status.textContent = 'Chưa thể xuất tiến độ mới nhất. Giữ trang này mở, kiểm tra các tab khác và thử lại.';
@@ -445,7 +464,7 @@ export const MOT_NGUOI = {
     ['Bản lưu trên máy chủ và sổ sách cũng bị xóa, thao tác này không thể hoàn tác.',
      'Mọi thứ đã lưu trong trình duyệt này sẽ bị xóa, thao tác này không thể hoàn tác.'],
     [/<p><b>[^<]*<\/b>: [^<]*(?:máy chủ|đám mây)[^<]*<\/p>/,
-     '<p><b>Giữ tiến độ</b>: tiến độ tự lưu trong trình duyệt này; xóa dữ liệu trình duyệt là mất, nên thỉnh thoảng bấm “Bản lưu” để xuất tệp sao lưu. Đóng game vẫn có thu nhập treo máy.</p>'],
+     '<p><b>Trò chơi tự lưu trong trình duyệt này.</b> Trước khi đổi máy hoặc xóa dữ liệu, bấm “Bản lưu” để tải tệp về.</p>'],
   ],
 };
 
